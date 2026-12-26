@@ -1,0 +1,58 @@
+[
+  {
+    "id": "park-wheel",
+    "title": "Wheel Removal and Installation",
+    "publisher": "Park Tool",
+    "url": "https://www.parktool.com/blog/repair-help/wheel-removal-and-installation",
+    "accessed": "2026-12-26",
+    "note": "Thru-axle removal and installation sequence; checking rotor rub and fully seating the hub."
+  },
+  {
+    "id": "shimano-brake",
+    "title": "Dealer's Manual — Hydraulic Disc Brake (Shimano Hydraulic Mineral Oil) / Dual Control Lever (Di2) · DM-RADBR10-08-ENG",
+    "publisher": "Shimano",
+    "url": "https://si.shimano.com/en/pdfs/dm/RADBR10/DM-RADBR10-08-ENG.pdf",
+    "accessed": "2026-12-26",
+    "note": "Covers BR-R7170 / ST-R7170. Pad thickness limit of 0.5 mm, rotor thickness limit of 1.5 mm, pad replacement and hydraulic safety notices."
+  },
+  {
+    "id": "shimano-rd",
+    "title": "Dealer's Manual — Rear Derailleur (Di2) · DM-RARD010-07-ENG",
+    "publisher": "Shimano",
+    "url": "https://si.shimano.com/en/pdfs/dm/RARD010/DM-RARD010-07-ENG.pdf",
+    "accessed": "2026-12-26",
+    "note": "Covers RD-R7150 and related Di2 rear derailleurs: chain routing, chain length, B-screw and troubleshooting."
+  },
+  {
+    "id": "shimano-rd-mech",
+    "title": "Dealer's Manual — Rear Derailleur · RD-R7100 · DM-RARD011-02-ENG",
+    "publisher": "Shimano",
+    "url": "https://si.shimano.com/en/pdfs/dm/RARD011/DM-RARD011-02-ENG.pdf",
+    "accessed": "2026-12-26",
+    "note": "Mechanical 105 rear derailleur reference: installation, adjustment and chain routing."
+  },
+  {
+    "id": "park-chain-wear",
+    "title": "When to Replace a Worn Chain",
+    "publisher": "Park Tool",
+    "url": "https://www.parktool.com/en-us/blog/repair-help/when-to-replace-a-chain-on-a-bicycle",
+    "accessed": "2026-12-26",
+    "note": "Chain-checker methods and replacement guidance: most 11- and 12-speed chains at or before 0.5% wear."
+  },
+  {
+    "id": "park-cc4",
+    "title": "CC-4 Chain Checker",
+    "publisher": "Park Tool",
+    "url": "https://www.parktool.com/en-int/product/chain-checker-cc-4",
+    "accessed": "2026-12-26",
+    "note": "General replacement guidelines: 5–10 speed chains at or before 0.75%; 11, 12 and 13-speed chains at or before 0.5%."
+  },
+  {
+    "id": "park-repair-help",
+    "title": "Repair Help",
+    "publisher": "Park Tool",
+    "url": "https://www.parktool.com/en-us/blog/repair-help",
+    "accessed": "2026-12-26",
+    "note": "General bicycle repair education library used for background checks."
+  }
+]

@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" role="img" aria-labelledby="title desc">
+  <title id="title">Disc brake pad service sequence</title>
+  <desc id="desc">Three steps for replacing hydraulic disc brake pads: remove the pad retaining pin and old pads; push the pistons back squarely with a clean plastic spreader; fit the new pads with the spring and secure the retaining pin.</desc>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0V24" fill="none" stroke="#1d2833" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="piston" x1="0" x2="1">
+      <stop offset="0" stop-color="#496074"/><stop offset="1" stop-color="#293b4d"/>
+    </linearGradient>
+    <linearGradient id="spacer" x1="0" x2="1">
+      <stop offset="0" stop-color="#a9dd38"/><stop offset="1" stop-color="#e4ff80"/>
+    </linearGradient>
+    <style>
+      .eyebrow{font:700 10px/1 system-ui,'Segoe UI',sans-serif;letter-spacing:2.2px;fill:#c8f24b}
+      .h1{font:700 22px/1.1 system-ui,'Segoe UI',sans-serif;fill:#f1f5f8;letter-spacing:-.3px}
+      .panel-title{font:800 12px/1 system-ui,'Segoe UI',sans-serif;fill:#f1f5f8;letter-spacing:.2px}
+      .label{font:700 10px/1 system-ui,'Segoe UI',sans-serif;letter-spacing:1.3px;fill:#dbe3ea}
+      .label-lime{font:700 10px/1 system-ui,'Segoe UI',sans-serif;letter-spacing:1.3px;fill:#c8f24b}
+      .label-muted{font:600 9px/1.2 system-ui,'Segoe UI',sans-serif;letter-spacing:1px;fill:#8795a3}
+      .small{font:500 10px/1.45 system-ui,'Segoe UI',sans-serif;fill:#8f9ca9}
+      .small-strong{font:600 10.5px/1.4 system-ui,'Segoe UI',sans-serif;fill:#d8e0e8}
+      .panel{fill:#111922;stroke:#2a3744;stroke-width:1.2}
+      .leader{stroke:#667787;stroke-width:1.2;fill:none}
+      .accent{stroke:#c8f24b;fill:none;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+      .warn{stroke:#ffc57f;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+    </style>
+  </defs>
+
+  <rect width="800" height="460" rx="18" fill="#0c1117"/>
+  <rect x="14" y="14" width="772" height="432" rx="14" fill="url(#grid)" opacity=".5"/>
+  <rect x="14" y="14" width="772" height="432" rx="14" fill="none" stroke="#26323e"/>
+
+  <text x="38" y="44" class="eyebrow">HYDRAULIC DISC BRAKE / PAD SERVICE</text>
+  <text x="38" y="70" class="h1">Remove, retract, replace — the short version</text>
+
+  <!-- PANEL 1: remove pin and pads -->
+  <g>
+    <rect x="38" y="92" width="232" height="280" rx="12" class="panel"/>
+    <text x="54" y="118" class="panel-title"><tspan fill="#c8f24b">01</tspan>  Release &amp; remove</text>
+    <line x1="54" y1="130" x2="254" y2="130" stroke="#26323e"/>
+
+    <!-- caliper outline -->
+    <rect x="72" y="170" width="160" height="128" rx="14" fill="#1b2631" stroke="#7d8c9b" stroke-width="2"/>
+    <rect x="84" y="180" width="136" height="108" rx="8" fill="#0c1117" stroke="#314251"/>
+    <!-- pads partly pulled out right -->
+    <rect x="120" y="192" width="14" height="84" rx="4" fill="#768696" stroke="#aab7c4"/>
+    <rect x="134" y="198" width="16" height="72" rx="4" fill="#ffb86b"/>
+    <rect x="188" y="192" width="14" height="84" rx="4" fill="#768696" stroke="#aab7c4"/>
+    <rect x="174" y="198" width="16" height="72" rx="4" fill="#ffb86b"/>
+    <!-- retaining pin with head left, pulling out to right? pin shown withdrawn -->
+    <rect x="60" y="160" width="226" height="7" rx="3.5" fill="#b8c4d0" stroke="#eef4f9"/>
+    <path d="M76 153v22" stroke="#eef4f9" stroke-width="10" stroke-linecap="round"/>
+    <path d="M244 163h40m-7-6 7 6-7 6" class="accent"/>
+    <text x="262" y="151" class="label-lime">PULL PIN</text>
+
+    <!-- pads leaving -->
+    <path d="M152 270v30m-6-6 6 6 6-6" class="accent"/>
+    <text x="110" y="314" class="label-muted">NOTE SPRING ORIENTATION</text>
+
+    <text x="54" y="342" class="small-strong">Remove the retaining pin, then lift out the</text>
+    <text x="54" y="356" class="small">old pads and note how the spring sits.</text>
+  </g>
+
+  <!-- PANEL 2: retract pistons -->
+  <g>
+    <rect x="284" y="92" width="232" height="280" rx="12" class="panel"/>
+    <text x="300" y="118" class="panel-title"><tspan fill="#c8f24b">02</tspan>  Retract the pistons</text>
+    <line x1="300" y1="130" x2="500" y2="130" stroke="#26323e"/>
+
+    <rect x="312" y="170" width="176" height="128" rx="14" fill="#1b2631" stroke="#7d8c9b" stroke-width="2"/>
+    <rect x="326" y="180" width="148" height="108" rx="8" fill="#0c1117" stroke="#314251"/>
+    <!-- pistons -->
+    <rect x="330" y="188" width="26" height="38" rx="5" fill="url(#piston)" stroke="#8c9aa8"/>
+    <rect x="330" y="246" width="26" height="38" rx="5" fill="url(#piston)" stroke="#8c9aa8"/>
+    <rect x="444" y="188" width="26" height="38" rx="5" fill="url(#piston)" stroke="#8c9aa8"/>
+    <rect x="444" y="246" width="26" height="38" rx="5" fill="url(#piston)" stroke="#8c9aa8"/>
+    <!-- old pads/backing at edges? omit: showing pistons -->
+    <!-- plastic spreader wedge -->
+    <path d="M398 196h14l14 42-14 42h-14l10-42z" fill="url(#spacer)" stroke="#f1ffc0" stroke-width="1.3"/>
+    <!-- inward arrows -->
+    <path d="M358 234h28m-7-6 7 6-7 6" class="accent"/>
+    <path d="M442 234h-28m7-6-7 6 7 6" class="accent"/>
+    <!-- out-of-square piston warning -->
+    <path d="M338 205l10 4M450 286l-10-4" class="warn"/>
+    <text x="300" y="314" class="label-muted">PUSH EVENLY, STRAIGHT INTO THE BORE</text>
+    <text x="300" y="340" class="small-strong">Use a clean plastic pad spreader or tyre lever.</text>
+    <text x="300" y="354" class="small">Never use a metal screwdriver on the piston face.</text>
+  </g>
+
+  <!-- PANEL 3: new pads + spring -->
+  <g>
+    <rect x="530" y="92" width="232" height="280" rx="12" class="panel"/>
+    <text x="546" y="118" class="panel-title"><tspan fill="#c8f24b">03</tspan>  Fit new pads + spring</text>
+    <line x1="546" y1="130" x2="746" y2="130" stroke="#26323e"/>
+
+    <rect x="564" y="166" width="164" height="128" rx="14" fill="#1b2631" stroke="#7d8c9b" stroke-width="2"/>
+    <rect x="576" y="176" width="140" height="108" rx="8" fill="#0c1117" stroke="#314251"/>
+    <!-- new pads with fins -->
+    <rect x="596" y="184" width="16" height="90" rx="4" fill="#8ea0b1" stroke="#dbe6f0"/>
+    <path d="M596 184v-8M603 184v-8M610 184v-8" stroke="#c8f24b" stroke-width="2"/>
+    <rect x="612" y="192" width="18" height="74" rx="4" fill="#ffb86b"/>
+    <rect x="680" y="184" width="16" height="90" rx="4" fill="#8ea0b1" stroke="#dbe6f0"/>
+    <path d="M680 184v-8M687 184v-8M694 184v-8" stroke="#c8f24b" stroke-width="2"/>
+    <rect x="662" y="192" width="18" height="74" rx="4" fill="#ffb86b"/>
+    <!-- spring zigzag between pads -->
+    <path d="M636 178l8 10 8-10 8 10 8-10 8 10 8-10 8 10 8-10 8 10 8-10 8 10 8-10 8 10" class="accent" stroke-width="2"/>
+    <!-- pad pin across -->
+    <rect x="556" y="158" width="180" height="7" rx="3.5" fill="#b8c4d0" stroke="#eef4f9"/>
+    <text x="652" y="148" text-anchor="middle" class="label-lime">REFIT RETAINING PIN</text>
+    <!-- insert arrows -->
+    <path d="M645 302v18m-5-5 5 5 5-5" class="accent"/>
+    <text x="610" y="334" class="label-muted">SPRING BETWEEN PADS</text>
+    <text x="546" y="352" class="small-strong">Fins oriented as the manual shows. Pads fully seated.</text>
+  </g>
+
+  <!-- bottom warning bar -->
+  <g>
+    <rect x="38" y="388" width="724" height="46" rx="11" fill="#171510" stroke="#5a4b33"/>
+    <circle cx="62" cy="411" r="12" fill="none" stroke="#ffc57f" stroke-width="1.8"/>
+    <path d="M62 404v8M62 416v.4" stroke="#ffc57f" stroke-width="2.2" stroke-linecap="round"/>
+    <text x="84" y="408" class="small-strong">Stop if a piston will not retract squarely, a seal leaks, or the lever feels spongy.</text>
+    <text x="84" y="422" class="small">Keep oil, grease and cleaner off the pads and rotor. Bed in on a quiet road before riding in traffic.</text>
+  </g>
+</svg>

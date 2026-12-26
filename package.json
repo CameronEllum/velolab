@@ -1,0 +1,25 @@
+{
+  "name": "velolab-bike-repair-explorer",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Interactive 3D modern road bike explorer with symptom search and illustrated repair guides.",
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run validate:content && vite build",
+    "preview": "vite preview",
+    "validate:content": "node scripts/validate-content.mjs",
+    "test:unit": "vitest run",
+    "test:e2e": "playwright test",
+    "check": "npm run validate:content && npm run test:unit && npm run build"
+  },
+  "dependencies": {
+    "minisearch": "^7.1.2",
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.1",
+    "vite": "^6.0.5",
+    "vitest": "^2.1.8"
+  }
+}

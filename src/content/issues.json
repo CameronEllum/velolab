@@ -1,0 +1,447 @@
+[
+  {
+    "id": "brake-squeal",
+    "title": "Brakes squeal, howl, or grind",
+    "summary": "Brake noise can come from glazed or contaminated pads, worn friction material, a worn rotor, or a caliper that is not centred. Grinding needs a prompt inspection before the next ride.",
+    "symptoms": [
+      "high-pitched squeal or howl when braking",
+      "harsh grind or metal-on-metal noise",
+      "brake lever feels weak or braking is inconsistent"
+    ],
+    "aliases": ["noisy brakes", "screeching brakes", "brakes squeeling", "disc rub", "brake howl", "brakes grinding"],
+    "keywords": ["disc brake", "rotor", "pads", "caliper", "contaminated", "glazed", "bed in", "squeak"],
+    "partIds": ["front-brake", "rear-brake"],
+    "warnings": [
+      { "severity": "danger", "text": "Brakes are safety-critical. If you find a fluid leak, a cracked rotor, or a lever that pulls to the bar, stop riding and have a qualified mechanic inspect the system." },
+      { "severity": "info", "text": "Disc rotors can be very hot after use. Let them cool before touching the rotor or pads." },
+      { "severity": "caution", "text": "Never apply lubricant, grease, chain lube, or suspension spray near the pads or rotor." }
+    ],
+    "questions": [
+      {
+        "id": "sound",
+        "prompt": "What does the brake noise sound like?",
+        "options": [
+          { "value": "squeal", "label": "High-pitched squeal or howl", "causeIds": ["pad-glazing", "contamination", "rotor-alignment"] },
+          { "value": "grind", "label": "Harsh grind or metal-on-metal", "causeIds": ["worn-pads", "worn-rotor"] },
+          { "value": "low-speed", "label": "Mostly at low speed or after the bike has sat", "causeIds": ["pad-glazing", "contamination"] },
+          { "value": "unsure", "label": "Not sure", "causeIds": ["pad-glazing", "contamination", "worn-pads", "worn-rotor", "rotor-alignment"] }
+        ]
+      },
+      {
+        "id": "pattern",
+        "prompt": "Is there a rhythmic rub or tick when you spin the wheel with the brake released?",
+        "options": [
+          { "value": "rhythmic", "label": "Yes, I can hear or see a rhythmic rub", "causeIds": ["rotor-alignment", "worn-rotor"] },
+          { "value": "none", "label": "No, the wheel spins freely", "causeIds": ["pad-glazing", "contamination", "worn-pads"] },
+          { "value": "unsure", "label": "Not sure", "causeIds": ["pad-glazing", "contamination", "worn-pads", "worn-rotor", "rotor-alignment"] }
+        ]
+      }
+    ],
+    "causes": [
+      {
+        "id": "worn-pads",
+        "title": "Pads worn to or below the service limit",
+        "partId": "front-brake",
+        "guideId": "disc-brake-pads",
+        "sortOrder": 1,
+        "check": "On Shimano BR-R7170, replace the pads when the friction material is 0.5 mm thick or less. Inspect both pads in each caliper and replace them as a pair. Grinding metal-on-metal usually means the pad backing is contacting the rotor — stop riding and replace the pads."
+      },
+      {
+        "id": "pad-glazing",
+        "title": "Glazed pads or a polished pad surface",
+        "partId": "front-brake",
+        "guideId": "disc-brake-pads",
+        "sortOrder": 2,
+        "check": "Remove the wheel and look at the pad surface. Glazing can reduce bite and cause squeal. Check for contamination at the same time; if bedding-in on a quiet road (per the brake maker's procedure) does not restore smooth braking, replace the pads with the specified type."
+      },
+      {
+        "id": "contamination",
+        "title": "Oil or cleaner on the pads or rotor",
+        "partId": "front-brake",
+        "guideId": "disc-brake-pads",
+        "sortOrder": 3,
+        "check": "Oil, grease, chain lube, suspension spray or tyre sealant can contaminate the friction surfaces. Contaminated pads usually need replacing, and the rotor must be cleaned thoroughly with a brake cleaner approved for disc brakes. Do not ride until braking is confirmed safe."
+      },
+      {
+        "id": "rotor-alignment",
+        "title": "Rotor or caliper slightly out of alignment",
+        "partId": "front-brake",
+        "guideId": "disc-brake-pads",
+        "sortOrder": 4,
+        "check": "Spin the wheel and look through the caliper slot. A rotor that touches one pad continuously may need the caliper re-centred or the rotor checked for trueness. First confirm the wheel is fully seated and the thru-axle is tightened to specification."
+      },
+      {
+        "id": "worn-rotor",
+        "title": "Rotor worn below minimum thickness, cracked, or scored",
+        "partId": "front-brake",
+        "sortOrder": 5,
+        "check": "Measure rotor thickness with a micrometer or have a shop check it. Shimano specifies replacing the rotor at 1.5 mm or less, or if it is cracked, deformed, or the aluminium surface becomes visible. A scored or deeply grooved rotor should be assessed by a mechanic."
+      }
+    ],
+    "sources": ["shimano-brake", "park-wheel", "park-repair-help"],
+    "status": "reviewed"
+  },
+  {
+    "id": "gear-skipping",
+    "title": "Gears skip, jump, or shift slowly",
+    "summary": "Skipping or ghost shifting can come from electronic power or control issues, the chain running wrongly through the derailleur cage, a bent hanger, chain or cassette wear, or front derailleur setup.",
+    "symptoms": [
+      "chain skips or jumps between cogs",
+      "delayed, slow, or ghost shifting",
+      "drivetrain feels rough in one or more gears"
+    ],
+    "aliases": ["rear mech", "rear deraileur", "gears jumping", "ghost shifting", "indexing problem", "shifting problems", "chain jumping"],
+    "keywords": ["skipping", "derailleur", "cassette", "chain", "hanger", "di2", "battery", "indexing", "e-tube", "electronic shifting"],
+    "partIds": ["rear-derailleur", "cassette", "chain", "front-derailleur", "shift-levers"],
+    "warnings": [
+      { "severity": "info", "text": "Electronic shifting: keep fingers and tools clear of the derailleur cage whenever the Di2 system is powered. It can move under motor power." },
+      { "severity": "caution", "text": "If the derailleur has taken an impact, have the hanger and derailleur body checked before riding. Do not attempt to straighten a hanger by eye." }
+    ],
+    "questions": [
+      {
+        "id": "when",
+        "prompt": "When does the bad shifting show up?",
+        "options": [
+          { "value": "one-cog", "label": "Mainly in one or two gears", "causeIds": ["cassette-wear", "chain-wear", "hanger-alignment"] },
+          { "value": "all-gears", "label": "Across most or all gears", "causeIds": ["di2-battery", "chain-routing", "hanger-alignment", "front-derailleur"] },
+          { "value": "front", "label": "Only when changing between the two chainrings", "causeIds": ["front-derailleur"] },
+          { "value": "under-load", "label": "Mostly under hard pedalling", "causeIds": ["cassette-wear", "chain-wear", "hanger-alignment"] },
+          { "value": "unsure", "label": "Not sure yet", "causeIds": ["di2-battery", "chain-routing", "hanger-alignment", "chain-wear", "cassette-wear", "front-derailleur"] }
+        ]
+      },
+      {
+        "id": "stand",
+        "prompt": "Does it also happen with the bike on a workstand, or only under load?",
+        "options": [
+          { "value": "stand", "label": "It also happens on a workstand", "causeIds": ["di2-battery", "chain-routing", "hanger-alignment", "front-derailleur"] },
+          { "value": "load", "label": "Only under real riding load", "causeIds": ["cassette-wear", "chain-wear", "hanger-alignment", "front-derailleur"] },
+          { "value": "unsure", "label": "Not sure", "causeIds": ["di2-battery", "chain-routing", "hanger-alignment", "chain-wear", "cassette-wear", "front-derailleur"] }
+        ]
+      }
+    ],
+    "causes": [
+      {
+        "id": "di2-battery",
+        "title": "Low Di2 battery or interrupted electronic control",
+        "partId": "shift-levers",
+        "sortOrder": 1,
+        "check": "Check the Di2 battery charge and any error indications using approved Shimano E-TUBE tools. Charge fully with the approved charger, confirm the shift buttons are paired and responding, then re-test before adjusting anything mechanical."
+      },
+      {
+        "id": "chain-routing",
+        "title": "Chain routed incorrectly through the rear derailleur cage",
+        "partId": "rear-derailleur",
+        "sortOrder": 2,
+        "check": "With the bike on a workstand, trace the chain through the pulley cage. On Shimano derailleurs fitted with a derailment-prevention plate, the chain must run on the correct side of the plate as shown in the dealer manual. Incorrect routing can damage the chain and derailleur."
+      },
+      {
+        "id": "hanger-alignment",
+        "title": "Rear derailleur hanger is bent",
+        "partId": "rear-derailleur",
+        "sortOrder": 3,
+        "check": "A bent hanger is common after a knock or a fall and can affect all gears. Have a shop check alignment with a proper alignment tool (Shimano specifies TL-RD11 for this family of derailleurs). Do not try to bend a hanger by eye."
+      },
+      {
+        "id": "chain-wear",
+        "title": "Worn or stiff chain",
+        "partId": "chain",
+        "guideId": "chain-wear",
+        "sortOrder": 4,
+        "check": "Measure chain elongation with a chain checker and look for stiff links. For most 11- and 12-speed chains, replace at or before 0.5% wear."
+      },
+      {
+        "id": "cassette-wear",
+        "title": "Worn cassette, or a worn chain and cassette pair",
+        "partId": "cassette",
+        "guideId": "chain-wear",
+        "sortOrder": 5,
+        "check": "If the bike shifted well before and now skips mainly on one or two cogs under load, the cassette may be worn with the chain. A new chain may skip on those cogs until the cassette is replaced as well."
+      },
+      {
+        "id": "front-derailleur",
+        "title": "Front derailleur setup or chainring wear",
+        "partId": "front-derailleur",
+        "sortOrder": 6,
+        "check": "Check for chain rub, overshooting or a slow shift between chainrings. Front derailleur height, angle and limit settings must follow the Shimano dealer manual for your exact derailleur. Worn chainring teeth can also cause poor front shifting."
+      }
+    ],
+    "sources": ["shimano-rd", "shimano-rd-mech", "park-chain-wear"],
+    "status": "reviewed"
+  },
+  {
+    "id": "pedal-click",
+    "title": "Clicking or creaking while pedalling",
+    "summary": "A rhythmic click or creak can come from chainring bolts, pedals, the bottom bracket, the seatpost and saddle, or the rear wheel freehub. The key clue is whether the noise continues while coasting and where it seems to come from.",
+    "symptoms": [
+      "rhythmic click or creak with each pedal stroke",
+      "creak when pushing hard or standing out of the saddle",
+      "noise continues even when coasting"
+    ],
+    "aliases": ["pedal click", "bottom bracket creak", "crank creak", "clicking sound", "creaking bike", "bb creak"],
+    "keywords": ["clicking", "creaking", "creak", "chainring bolts", "pedals", "bottom bracket", "seatpost", "saddle", "freehub"],
+    "partIds": ["crankset", "bottom-bracket", "seatpost", "saddle", "rear-wheel"],
+    "warnings": [
+      { "severity": "caution", "text": "Before riding, check crank arms, pedals and chainring bolts for looseness. If you find a crack or a loose crank arm on a carbon bike, stop riding and have it inspected." },
+      { "severity": "info", "text": "Use a torque wrench and follow the carbon-component instructions. Overtightening can damage a carbon frame, post or crank." }
+    ],
+    "questions": [
+      {
+        "id": "coasting",
+        "prompt": "Does the noise continue when you stop pedalling and coast?",
+        "options": [
+          { "value": "pedalling-only", "label": "No — it only happens while pedalling", "causeIds": ["chainring-bolts", "pedal-interfaces", "bb-interface"] },
+          { "value": "coasting-too", "label": "Yes — it continues while coasting", "causeIds": ["wheel-sources", "seatpost-saddle"] },
+          { "value": "unsure", "label": "Not sure / not safe to test where I am", "causeIds": ["chainring-bolts", "pedal-interfaces", "bb-interface", "wheel-sources", "seatpost-saddle"] }
+        ]
+      },
+      {
+        "id": "location",
+        "prompt": "Where does it seem loudest?",
+        "options": [
+          { "value": "crank", "label": "Around the crank, chainrings or pedals", "causeIds": ["chainring-bolts", "pedal-interfaces", "bb-interface"] },
+          { "value": "rear", "label": "Under the saddle or around the rear wheel", "causeIds": ["wheel-sources", "seatpost-saddle"] },
+          { "value": "unsure", "label": "Hard to tell", "causeIds": ["chainring-bolts", "pedal-interfaces", "bb-interface", "wheel-sources", "seatpost-saddle"] }
+        ]
+      }
+    ],
+    "causes": [
+      {
+        "id": "chainring-bolts",
+        "title": "Loose or dry chainring bolts",
+        "partId": "crankset",
+        "sortOrder": 1,
+        "check": "Check the chainring bolts with the correct tool. Tighten evenly to the chainset manufacturer's specification. A small amount of suitable grease or threadlocker should only be used if the manufacturer specifies it."
+      },
+      {
+        "id": "pedal-interfaces",
+        "title": "Pedal threads, pedal bearings, cleats or shoes",
+        "partId": "crankset",
+        "sortOrder": 2,
+        "check": "Clean and inspect the pedal threads and crank threads. If the pedal maker allows it, apply a thin film of suitable grease and refit to the specified torque. Check cleat bolts and pedal bearing play. Swapping pedals temporarily is a quick way to isolate the noise."
+      },
+      {
+        "id": "bb-interface",
+        "title": "Bottom bracket bearings or crank–spindle interface",
+        "partId": "bottom-bracket",
+        "sortOrder": 3,
+        "check": "With the chain off or the wheel stationary, check for crank play and roughness. Service or replacement depends on whether your frame is threaded or press-fit and may require frame-specific tools. If the crank arms move independently or show cracks, stop riding."
+      },
+      {
+        "id": "seatpost-saddle",
+        "title": "Seatpost clamp, saddle rails or saddle clamp",
+        "partId": "seatpost",
+        "sortOrder": 1,
+        "check": "Remove the seatpost, clean it and the seat tube, then apply carbon assembly compound or grease only as specified by the frame maker. Refit to the correct insertion depth and tighten the clamp and saddle rail bolts to specification. Test with a short ride before assuming the bottom bracket is at fault."
+      },
+      {
+        "id": "wheel-sources",
+        "title": "Freehub, hub bearings, cassette or disc rotor",
+        "partId": "rear-wheel",
+        "sortOrder": 2,
+        "check": "Lift the rear wheel and spin it. A tick that continues while coasting can come from the freehub ratchet, hub bearings, a loose cassette or a rotor rubbing. Freehub and bearing service is best handled by a shop with the correct tools."
+      }
+    ],
+    "sources": ["park-repair-help", "park-wheel"],
+    "status": "reviewed"
+  },
+  {
+    "id": "wheel-rub",
+    "title": "Wheel rubbing or the bike feels held back",
+    "summary": "A rhythmic rub or ticking from a wheel often comes from a rotor touching a brake pad, a wheel not fully seated, a slightly untrue rim, or tyre clearance. Find the source before riding.",
+    "symptoms": [
+      "rhythmic rub or ticking from a wheel",
+      "wheel slows quickly when lifted and spun",
+      "rotor or tyre rubbing"
+    ],
+    "aliases": ["brake rub", "disc rub", "rotor rub", "wheel wobble", "tire rub", "tyre rub", "wheel dragging"],
+    "keywords": ["rotor", "caliper", "thru axle", "seating", "wobble", "true", "truing", "spokes", "clearance"],
+    "partIds": ["front-wheel", "rear-wheel", "front-brake", "rear-brake", "frame"],
+    "warnings": [
+      { "severity": "danger", "text": "If a tyre is rubbing through the frame or fork, stop riding immediately. Carbon can be damaged by tyre rub, and a sudden structural failure is possible." },
+      { "severity": "caution", "text": "Keep fingers clear of the rotor and spokes while the wheel is spinning. A hot rotor can burn you." }
+    ],
+    "questions": [
+      {
+        "id": "timing",
+        "prompt": "When do you notice the rub?",
+        "options": [
+          { "value": "free-spin", "label": "With the wheel spinning freely by hand", "causeIds": ["wheel-seating", "rotor-alignment", "wheel-trueness", "tyre-clearance"] },
+          { "value": "under-load", "label": "Mainly when pedalling or leaning into corners", "causeIds": ["wheel-seating", "wheel-trueness", "tyre-clearance"] },
+          { "value": "after-refit", "label": "After reinstalling the wheel or changing a tyre", "causeIds": ["wheel-seating", "rotor-alignment"] },
+          { "value": "unsure", "label": "Not sure", "causeIds": ["wheel-seating", "rotor-alignment", "wheel-trueness", "tyre-clearance"] }
+        ]
+      },
+      {
+        "id": "source",
+        "prompt": "Where does the rub seem to come from?",
+        "options": [
+          { "value": "rotor", "label": "The brake rotor or caliper area", "causeIds": ["wheel-seating", "rotor-alignment"] },
+          { "value": "tyre", "label": "The tyre or rim against the frame or fork", "causeIds": ["wheel-seating", "wheel-trueness", "tyre-clearance"] },
+          { "value": "unsure", "label": "Hard to tell", "causeIds": ["wheel-seating", "rotor-alignment", "wheel-trueness", "tyre-clearance"] }
+        ]
+      }
+    ],
+    "causes": [
+      {
+        "id": "wheel-seating",
+        "title": "Wheel not fully seated or thru-axle not tightened to spec",
+        "partId": "front-wheel",
+        "guideId": "wheel-thru-axle",
+        "sortOrder": 1,
+        "check": "Check that the hub is fully seated in both dropouts and the thru-axle is tightened to the fork or frame manufacturer's torque. If the wheel was just refitted, loosen the axle, reseat the hub and retorque. A loose axle can cause rotor rub or a vague feeling at the front."
+      },
+      {
+        "id": "rotor-alignment",
+        "title": "Brake rotor off-centre or slightly bent",
+        "partId": "front-brake",
+        "guideId": "disc-brake-pads",
+        "sortOrder": 2,
+        "check": "Look through the caliper slot while spinning the wheel. If the rotor rubs continuously, the caliper may need centring; if it touches once per wheel revolution, the rotor may be slightly bent. Have a shop check rotor trueness and calliper alignment if reseating the wheel does not fix it."
+      },
+      {
+        "id": "wheel-trueness",
+        "title": "Wheel out of true or spoke tension uneven",
+        "partId": "front-wheel",
+        "sortOrder": 3,
+        "check": "Spin the wheel and watch the rim gap at the frame or fork. Side-to-side wobble suggests the wheel needs truing. Check for loose spokes by gently squeezing pairs of spokes — if any are obviously loose, have a shop tension and true the wheel."
+      },
+      {
+        "id": "tyre-clearance",
+        "title": "Tyre too wide or frame/fork flex under load",
+        "partId": "frame",
+        "sortOrder": 4,
+        "check": "Confirm the fitted tyre size is within the frame and fork maker's rated clearance. A tyre that clears when static but rubs only under load may be too wide, or something may be flexing. Stop riding if the tyre contacts the frame or fork."
+      }
+    ],
+    "sources": ["park-wheel", "shimano-brake"],
+    "status": "reviewed"
+  },
+  {
+    "id": "headset-play",
+    "title": "Front end clicks, feels loose, or wanders",
+    "summary": "A knock or vague feeling at the front can come from headset preload, the stem clamp, a loose front thru-axle or a problem at the fork crown or steerer. Carbon steerer issues are safety-critical.",
+    "symptoms": [
+      "knocking or play when rocking the bike with the front brake held",
+      "stem or headset creaks or loosens",
+      "steering feels vague or the bike wanders"
+    ],
+    "aliases": ["loose headset", "stem creak", "front end wobble", "steerer play", "loose stem", "headset knock"],
+    "keywords": ["headset", "preload", "stem", "steerer", "fork", "thru axle", "top cap", "spacers"],
+    "partIds": ["fork", "handlebar", "front-wheel", "frame"],
+    "warnings": [
+      { "severity": "danger", "text": "A loose or damaged headset, stem or carbon steerer can cause a crash. If play cannot be resolved with correctly torqued bolts, or you find a crack or movement at the steerer, stop riding and have a qualified mechanic inspect the bike." },
+      { "severity": "caution", "text": "Use a torque wrench and follow the fork and stem manufacturer's instructions. Overtightening the top cap or stem clamp bolts can damage a carbon steerer." }
+    ],
+    "questions": [
+      {
+        "id": "when",
+        "prompt": "When is the knock or play most obvious?",
+        "options": [
+          { "value": "brake-rock", "label": "Holding the front brake and rocking the bike", "causeIds": ["headset-preload", "front-axle", "stem-clamp"] },
+          { "value": "bumps", "label": "Over bumps or rough road", "causeIds": ["headset-preload", "stem-clamp", "fork-condition"] },
+          { "value": "turning", "label": "When turning the bars", "causeIds": ["headset-preload", "stem-clamp", "fork-condition"] },
+          { "value": "unsure", "label": "Not sure", "causeIds": ["headset-preload", "front-axle", "stem-clamp", "fork-condition"] }
+        ]
+      },
+      {
+        "id": "feel",
+        "prompt": "What is the main sensation?",
+        "options": [
+          { "value": "knock", "label": "A knock or clunk when rocking the bike", "causeIds": ["headset-preload", "front-axle", "stem-clamp", "fork-condition"] },
+          { "value": "creak", "label": "Creaking or ticking when steering or riding out of the saddle", "causeIds": ["headset-preload", "stem-clamp", "fork-condition"] },
+          { "value": "vague", "label": "Steering feels vague or will not stay centred", "causeIds": ["headset-preload", "front-axle", "fork-condition"] },
+          { "value": "unsure", "label": "Not sure", "causeIds": ["headset-preload", "front-axle", "stem-clamp", "fork-condition"] }
+        ]
+      }
+    ],
+    "causes": [
+      {
+        "id": "front-axle",
+        "title": "Front thru-axle loose or not fully engaged",
+        "partId": "front-wheel",
+        "guideId": "wheel-thru-axle",
+        "sortOrder": 1,
+        "check": "Confirm the front thru-axle is fully threaded and tightened to the fork manufacturer's torque. A loose axle can feel like headset play. Reseat the wheel, retorque the axle and test again before adjusting the headset."
+      },
+      {
+        "id": "headset-preload",
+        "title": "Headset preload incorrect",
+        "partId": "fork",
+        "sortOrder": 2,
+        "check": "With the front wheel on the ground and the front brake held, rock the bike forward and back. A knock can mean the headset preload needs adjustment. The procedure depends on the stem, spacers and headset design; follow the frame and fork maker's instructions or let a qualified mechanic set it. Do not simply tighten the top cap hard."
+      },
+      {
+        "id": "stem-clamp",
+        "title": "Stem clamp or top-cap bolts not correctly torqued",
+        "partId": "handlebar",
+        "sortOrder": 3,
+        "check": "Use a calibrated torque wrench to check the stem-to-steerer clamp bolts, alternating evenly, and the top cap to the stem maker's specification. On carbon steerers, also check that the stem was fitted with the specified assembly compound and not over-tightened. If a creak persists, have the stem removed and the steerer inspected."
+      },
+      {
+        "id": "fork-condition",
+        "title": "Fork crown, steerer or headset bearing damage",
+        "partId": "fork",
+        "sortOrder": 4,
+        "check": "Inspect the fork crown and the area where the steerer exits the head tube for cracks, movement or creaking under load. Any crack or movement at a carbon steerer is a stop-riding condition. Bearings may need cleaning, regreasing or replacement at a shop."
+      }
+    ],
+    "sources": ["park-repair-help", "park-wheel"],
+    "status": "reviewed"
+  },
+  {
+    "id": "chain-wear",
+    "title": "Chain is noisy, stiff, or due for replacement",
+    "summary": "A dry or dirty chain squeaks and wears faster. A chain that has elongated to its wear limit should be replaced before it ruins the cassette and chainrings. Stiff links after fitting need attention before riding.",
+    "symptoms": [
+      "chain looks dry, squeaks, or is dirty",
+      "chain checker shows 0.5% wear or more",
+      "a link feels stiff after fitting a chain"
+    ],
+    "aliases": ["worn chain", "stretched chain", "squeaky chain", "dry chain", "chain replacement", "chain check"],
+    "keywords": ["lube", "elongation", "chain checker", "quick link", "stiff link", "wear", "0.5%"],
+    "partIds": ["chain", "cassette"],
+    "warnings": [
+      { "severity": "caution", "text": "A broken or badly joined chain can cause a crash. Use the chain maker's specified quick link or joining method, and do not ride until the joining link is fully seated and the chain runs freely." },
+      { "severity": "info", "text": "Worn chains wear out cassettes and chainrings faster. Replace at the maker's wear limit rather than waiting for shifting problems." }
+    ],
+    "questions": [
+      {
+        "id": "sign",
+        "prompt": "What are you noticing?",
+        "options": [
+          { "value": "dry", "label": "The chain is dry, squeaky or dirty", "causeIds": ["dry-chain"] },
+          { "value": "stiff", "label": "A link feels tight or stiff after fitting or sitting", "causeIds": ["stiff-link"] },
+          { "value": "wear", "label": "A chain checker shows wear, or the chain is due for replacement", "causeIds": ["chain-replace"] },
+          { "value": "unsure", "label": "Not sure what I am looking for", "causeIds": ["dry-chain", "stiff-link", "chain-replace"] }
+        ]
+      }
+    ],
+    "causes": [
+      {
+        "id": "chain-replace",
+        "title": "Chain has reached its wear limit",
+        "partId": "chain",
+        "guideId": "chain-wear",
+        "sortOrder": 1,
+        "check": "For most 11- and 12-speed chains, replace at or before 0.5% elongation (Park Tool guidance). Use a chain checker at several points along the loop and follow your chain maker's stated limit if it differs."
+      },
+      {
+        "id": "dry-chain",
+        "title": "Chain needs cleaning and lubrication",
+        "partId": "chain",
+        "sortOrder": 2,
+        "check": "Clean the chain with a suitable bicycle drivetrain cleaner and a rag, let it dry, then apply a bicycle chain lubricant and wipe off excess. Never use WD-40 as a chain lubricant. Re-check wear after cleaning."
+      },
+      {
+        "id": "stiff-link",
+        "title": "Stiff link or quick link not fully seated",
+        "partId": "chain",
+        "guideId": "chain-wear",
+        "sortOrder": 3,
+        "check": "Backpedal the cranks slowly and watch each link pass through the derailleur. A new quick link should be fully engaged with its pins pushed all the way through. If one link stays stiff after a little lubrication, flex it gently by hand or have a shop check the joining method before riding."
+      }
+    ],
+    "sources": ["park-chain-wear", "park-cc4", "shimano-rd"],
+    "status": "reviewed"
+  }
+]

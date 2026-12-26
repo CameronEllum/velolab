@@ -1,0 +1,237 @@
+[
+  {
+    "id": "frame",
+    "name": "Frame",
+    "assembly": "frameset",
+    "summary": "The structural backbone of the bike. It carries the bottom bracket, steering axis, seat tube and rear dropouts. The reference model shows a carbon aero road frame with a sculpted top tube and dropped seatstays.",
+    "searchTerms": ["chassis", "carbon frame", "rear triangle", "dropouts", "frame set", "aero frame"],
+    "specs": [
+      { "label": "Reference type", "value": "Carbon aero road frame (representative geometry)" },
+      { "label": "Rear triangle", "value": "Dropped seatstays · thru-axle dropouts" },
+      { "label": "Structural note", "value": "Carbon is safety-critical. Any crack, soft spot or impact damage needs inspection by a qualified mechanic." },
+      { "label": "Model note", "value": "The 3D shape is illustrative, not CAD-exact. Use your frame's markings for fit and torque." }
+    ],
+    "sourceIds": [],
+    "status": "reviewed"
+  },
+  {
+    "id": "fork",
+    "name": "Fork",
+    "assembly": "frameset",
+    "summary": "The fork steers the front wheel and carries the flat-mount front brake caliper. Its steerer tube runs up through the head tube and clamps into the stem, so correct headset preload and stem torque are essential.",
+    "searchTerms": ["front fork", "steerer", "fork blades", "front end", "headset"],
+    "specs": [
+      { "label": "Reference type", "value": "Full-carbon road fork with tapered steerer (representative)" },
+      { "label": "Brake mount", "value": "Flat mount · hydraulic disc" },
+      { "label": "Steerer note", "value": "Carbon steerers are safety-critical. Use assembly compound only if specified and follow the fork and stem maker's torque sequence." },
+      { "label": "Model note", "value": "Shape is illustrative, not CAD-exact." }
+    ],
+    "sourceIds": [],
+    "status": "reviewed"
+  },
+  {
+    "id": "seatpost",
+    "name": "Seatpost",
+    "assembly": "frameset",
+    "summary": "The seatpost supports the saddle and slides into the seat tube. Insertion depth, clamp torque and friction paste (if approved) determine whether it stays put without stressing a carbon frame.",
+    "searchTerms": ["seat post", "seat tube", "seat clamp", "aero post", "saddle clamp"],
+    "specs": [
+      { "label": "Reference type", "value": "Aero carbon seatpost (representative shape)" },
+      { "label": "Minimum insertion", "value": "Follow the markings on the seatpost and the frame maker's manual." },
+      { "label": "Clamp care", "value": "Apply carbon assembly compound only if approved for both parts, then torque the clamp to the frame maker's value." }
+    ],
+    "sourceIds": [],
+    "status": "reviewed"
+  },
+  {
+    "id": "handlebar",
+    "name": "Handlebar & stem",
+    "assembly": "cockpit",
+    "summary": "The drop handlebar and stem form the steering control centre. The reference bike shows a compact aero drop bar with integrated cable routing, wrapped tops and drops, and a 3D-printed-looking faceplate-free stem.",
+    "searchTerms": ["bar", "stem", "drop bar", "cockpit", "tape", "handle bar"],
+    "specs": [
+      { "label": "Reference type", "value": "Aero drop bar with integrated-routing stem (representative)" },
+      { "label": "Bar tape", "value": "Replaceable wear item; wrap from the bar ends toward the centre and finish with approved tape." },
+      { "label": "Carbon inspection", "value": "Replace any carbon bar or stem that shows cracks, gouges or crush marks from an over-tightened clamp." }
+    ],
+    "sourceIds": [],
+    "status": "reviewed"
+  },
+  {
+    "id": "shift-levers",
+    "name": "Shift & brake levers",
+    "assembly": "cockpit",
+    "summary": "Integrated hydraulic brake and electronic shift levers. The reference component is the Shimano 105 Di2 ST-R7170: the hood houses the hydraulic master cylinder and the shift electronics, while the blade operates the brake.",
+    "searchTerms": ["levers", "hoods", "shifters", "brifters", "st-r7170", "electronic shifting", "di2 levers"],
+    "specs": [
+      { "label": "Reference component", "value": "Shimano 105 Di2 ST-R7170 (hydraulic disc, electronic shift)" },
+      { "label": "Brake fluid", "value": "Shimano hydraulic mineral oil" },
+      { "label": "Shifting", "value": "Electronic 2×12 Di2 control — check charge and pairing with approved Shimano E-TUBE tools" },
+      { "label": "Variant check", "value": "Confirm the model marking on your lever before ordering pads, hoses or spare parts." }
+    ],
+    "sourceIds": ["shimano-brake"],
+    "status": "reviewed"
+  },
+  {
+    "id": "saddle",
+    "name": "Saddle",
+    "assembly": "contact",
+    "summary": "The saddle supports the rider through two rails clamped into the seatpost head. The reference bike shows a short-nose road racing saddle with a slight rear rise and a central relief channel.",
+    "searchTerms": ["seat", "saddle rails", "short nose saddle", "saddle clamp"],
+    "specs": [
+      { "label": "Reference type", "value": "Short-nose road racing saddle (representative)" },
+      { "label": "Rail and clamp", "value": "Rail material varies by saddle. Use the saddle and seatpost maker's clamp instructions." },
+      { "label": "Squeak or creak", "value": "Clean the rails and clamp interface, check clamp bolts for correct torque, and check saddle shell integrity." }
+    ],
+    "sourceIds": [],
+    "status": "reviewed"
+  },
+  {
+    "id": "front-wheel",
+    "name": "Front wheel",
+    "assembly": "wheels",
+    "summary": "700C road front wheel with a deep-section rim, 24 spokes, thru-axle hub and a hydraulic disc rotor on the non-drive side. The reference wheel is tubeless-ready and fitted with a 28 mm road tyre.",
+    "searchTerms": ["wheel", "front tire", "tyre", "rim", "hub", "thru axle", "rotor side", "front tyre"],
+    "specs": [
+      { "label": "Wheel size", "value": "700C · ETRTO 622 bead seat diameter" },
+      { "label": "Reference tyre", "value": "28 mm road tyre, tubeless-ready (representative)" },
+      { "label": "Axle system", "value": "Thru-axle — use the fork maker's specified axle and torque" },
+      { "label": "Brake rotor", "value": "Mounted on the non-drive (left) side of the hub" }
+    ],
+    "sourceIds": ["park-wheel"],
+    "status": "reviewed"
+  },
+  {
+    "id": "rear-wheel",
+    "name": "Rear wheel",
+    "assembly": "wheels",
+    "summary": "700C rear wheel with a 12-speed cassette on the drive side, a disc rotor on the left and a thru-axle hub. Removing and refitting it is easiest with the chain shifted onto the smallest cog.",
+    "searchTerms": ["wheel", "rear tire", "tyre", "rim", "hub", "thru axle", "cassette side"],
+    "specs": [
+      { "label": "Wheel size", "value": "700C · ETRTO 622 bead seat diameter" },
+      { "label": "Reference tyre", "value": "28 mm road tyre, tubeless-ready (representative)" },
+      { "label": "Drivetrain", "value": "12-speed cassette on the drive side (right)" },
+      { "label": "Axle system", "value": "Thru-axle — use the frame maker's specified axle and torque" }
+    ],
+    "sourceIds": ["park-wheel"],
+    "status": "reviewed"
+  },
+  {
+    "id": "front-brake",
+    "name": "Front disc brake",
+    "assembly": "brakes",
+    "summary": "Flat-mount hydraulic front brake. The reference build uses the Shimano 105 BR-R7170 caliper with a resin pad and a disc rotor mounted on the left hub flange.",
+    "searchTerms": ["brake", "caliper", "rotor", "disc", "pads", "hydraulic", "br-r7170", "front brakes"],
+    "specs": [
+      { "label": "Reference caliper", "value": "Shimano 105 hydraulic disc · flat mount" },
+      { "label": "Brake fluid", "value": "Shimano hydraulic mineral oil" },
+      { "label": "Pad wear limit", "value": "Replace pads at 0.5 mm friction thickness or less (Shimano dealer manual, BR-R7170)" },
+      { "label": "Rotor wear limit", "value": "Replace the rotor at 1.5 mm thickness or less, or if cracked, deformed or the aluminium surface becomes visible (Shimano dealer manual)" },
+      { "label": "Reference pad", "value": "L05A-RF resin with cooling fins — verify the exact pad marking for your caliper" }
+    ],
+    "sourceIds": ["shimano-brake"],
+    "status": "reviewed"
+  },
+  {
+    "id": "rear-brake",
+    "name": "Rear disc brake",
+    "assembly": "brakes",
+    "summary": "Flat-mount hydraulic rear brake. The reference build uses the Shimano 105 BR-R7170 caliper with a resin pad and a disc rotor on the left side of the rear hub.",
+    "searchTerms": ["brake", "caliper", "rotor", "disc", "pads", "hydraulic", "br-r7170", "rear brakes"],
+    "specs": [
+      { "label": "Reference caliper", "value": "Shimano 105 hydraulic disc · flat mount" },
+      { "label": "Brake fluid", "value": "Shimano hydraulic mineral oil" },
+      { "label": "Pad wear limit", "value": "Replace pads at 0.5 mm friction thickness or less (Shimano dealer manual, BR-R7170)" },
+      { "label": "Rotor wear limit", "value": "Replace the rotor at 1.5 mm thickness or less, or if cracked, deformed or the aluminium surface becomes visible (Shimano dealer manual)" },
+      { "label": "Reference pad", "value": "L05A-RF resin with cooling fins — verify the exact pad marking for your caliper" }
+    ],
+    "sourceIds": ["shimano-brake"],
+    "status": "reviewed"
+  },
+  {
+    "id": "crankset",
+    "name": "Crankset & pedals",
+    "assembly": "drivetrain",
+    "summary": "The chainset carries two chainrings, a spider, crank arms and pedals, turning pedal force into chain tension. Chainring bolts, pedal threads and the crank–spindle interface are common sources of rhythmic clicking.",
+    "searchTerms": ["crank", "chainset", "chainrings", "chainring bolts", "pedals", "crank arms", "spider"],
+    "specs": [
+      { "label": "Reference type", "value": "Shimano 105 12-speed double chainset (R7100 series reference)" },
+      { "label": "Chainring sizes", "value": "Verify the exact chainring sizes on your bike — they are a wear item and vary by build" },
+      { "label": "Pedal interface", "value": "Use the pedal maker's installation torque and a suitable grease on the threads unless stated otherwise" }
+    ],
+    "sourceIds": [],
+    "status": "reviewed"
+  },
+  {
+    "id": "bottom-bracket",
+    "name": "Bottom bracket",
+    "assembly": "drivetrain",
+    "summary": "The bearing assembly that lets the crank spindle rotate inside the frame's bottom bracket shell. Threaded and press-fit standards use different tools, so identify the frame standard before removal.",
+    "searchTerms": ["bb", "bottom bracket bearings", "press fit", "threaded bb", "bb shell", "creak"],
+    "specs": [
+      { "label": "Reference interface", "value": "Representative — your frame may be threaded or press-fit. Confirm the standard before buying tools." },
+      { "label": "Press-fit note", "value": "Press-fit bearing removal and installation requires frame-specific tools and retaining compound specified by the frame maker." },
+      { "label": "Noise note", "value": "Creaks can come from the BB, pedals, chainring bolts, seatpost or shoes. Isolate the source before replacing bearings." }
+    ],
+    "sourceIds": [],
+    "status": "reviewed"
+  },
+  {
+    "id": "chain",
+    "name": "Chain",
+    "assembly": "drivetrain",
+    "summary": "The 12-speed chain transfers drive from the chainrings to the cassette, running over the rear derailleur's two jockey wheels. As it wears it elongates, which accelerates wear on the cassette and chainrings.",
+    "searchTerms": ["chain link", "quick link", "worn chain", "stretched chain", "chain lube", "chain wear"],
+    "specs": [
+      { "label": "Reference type", "value": "12-speed derailleur chain, correctly sized for the drivetrain" },
+      { "label": "Wear guidance", "value": "Replace at or before 0.5% elongation for most 11- and 12-speed chains; confirm the chain maker's exact limit (Park Tool)" },
+      { "label": "Quick link", "value": "Use the exact quick link specified for the chain. Some brands specify single-use links — follow their instructions." },
+      { "label": "Routing", "value": "On Shimano derailleurs with a derailment-prevention plate, the chain must run on the correct side of the plate (Shimano dealer manual)" }
+    ],
+    "sourceIds": ["park-chain-wear", "shimano-rd"],
+    "status": "reviewed"
+  },
+  {
+    "id": "cassette",
+    "name": "Cassette",
+    "assembly": "drivetrain",
+    "summary": "The stack of rear sprockets on the freehub provides 12 gear ratios when paired with the chain and derailleur. A worn chain wears the cassette quickly, and a worn cassette can make a new chain skip.",
+    "searchTerms": ["cogs", "sprockets", "rear gears", "freehub", "cassette wear"],
+    "specs": [
+      { "label": "Reference type", "value": "12-speed road cassette (verify the exact range on your bike)" },
+      { "label": "Location", "value": "Drive side (right) of the rear hub, held by a lockring" },
+      { "label": "Wear note", "value": "If a new chain skips on one or two cogs, the cassette is likely worn. Replace the chain and cassette together when needed." }
+    ],
+    "sourceIds": ["park-chain-wear"],
+    "status": "reviewed"
+  },
+  {
+    "id": "front-derailleur",
+    "name": "Front derailleur",
+    "assembly": "drivetrain",
+    "summary": "The front derailleur shifts the chain between the two chainrings. On the reference electronic groupset it is a braze-on Di2 derailleur whose cage position, height and limits must be set with the manufacturer's procedure.",
+    "searchTerms": ["fd", "front mech", "front shifting", "chainrings", "braze on", "r7150"],
+    "specs": [
+      { "label": "Reference component", "value": "Shimano 105 Di2 front derailleur (R7150 series reference)" },
+      { "label": "Adjustment", "value": "Follow the Shimano dealer manual for height, angle, low/high limits and electronic trim" },
+      { "label": "Safety", "value": "Keep fingers and tools clear of the cage when the Di2 system is powered — it can move under motor power." }
+    ],
+    "sourceIds": ["shimano-rd"],
+    "status": "reviewed"
+  },
+  {
+    "id": "rear-derailleur",
+    "name": "Rear derailleur",
+    "assembly": "drivetrain",
+    "summary": "The electronic rear derailleur moves the chain across the cassette cogs. The reference component is the Shimano 105 Di2 RD-R7150, with a servo motor, B-adjustment and a pulley cage that guides the chain.",
+    "searchTerms": ["rd", "rear mech", "rear deraileur", "hanger", "jockey wheels", "pulley", "di2", "rd-r7150"],
+    "specs": [
+      { "label": "Reference component", "value": "Shimano 105 Di2 RD-R7150 (12-speed electronic)" },
+      { "label": "Hanger check", "value": "If shifting is poor after a knock, have the derailleur hanger alignment checked with a proper tool (Shimano TL-RD11)" },
+      { "label": "Chain routing", "value": "Route the chain through the pulley cage exactly as shown in the Shimano dealer manual, on the correct side of any derailment-prevention plate" },
+      { "label": "Electronic system", "value": "Charge the Di2 system with the approved Shimano charger and check status with approved E-TUBE tools" }
+    ],
+    "sourceIds": ["shimano-rd", "shimano-rd-mech"],
+    "status": "reviewed"
+  }
+]

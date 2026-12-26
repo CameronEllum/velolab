@@ -1,0 +1,172 @@
+{
+  "coordinateSystem": {
+    "units": "meters",
+    "up": "+Y",
+    "front": "+X",
+    "driveSide": "+Z",
+    "origin": "ground plane directly below the bottom-bracket centre",
+    "note": "The MVP uses an original procedural Three.js model. See public/assets/models/README.md."
+  },
+  "nodes": [
+    {
+      "nodeName": "frame",
+      "partId": "frame",
+      "explodeDirection": [
+        0,
+        0,
+        0
+      ],
+      "explodeDistance": 0
+    },
+    {
+      "nodeName": "fork",
+      "partId": "fork",
+      "explodeDirection": [
+        0.986,
+        0.164,
+        0
+      ],
+      "explodeDistance": 0.16
+    },
+    {
+      "nodeName": "seatpost",
+      "partId": "seatpost",
+      "explodeDirection": [
+        -0.401,
+        0.916,
+        0
+      ],
+      "explodeDistance": 0.16
+    },
+    {
+      "nodeName": "saddle",
+      "partId": "saddle",
+      "explodeDirection": [
+        -0.33,
+        0.944,
+        0
+      ],
+      "explodeDistance": 0.24
+    },
+    {
+      "nodeName": "handlebar",
+      "partId": "handlebar",
+      "explodeDirection": [
+        0.243,
+        0.97,
+        0
+      ],
+      "explodeDistance": 0.22
+    },
+    {
+      "nodeName": "shift-levers",
+      "partId": "shift-levers",
+      "explodeDirection": [
+        0.553,
+        0.755,
+        0.352
+      ],
+      "explodeDistance": 0.2
+    },
+    {
+      "nodeName": "front-wheel",
+      "partId": "front-wheel",
+      "explodeDirection": [
+        0.999,
+        -0.05,
+        0
+      ],
+      "explodeDistance": 0.28
+    },
+    {
+      "nodeName": "rear-wheel",
+      "partId": "rear-wheel",
+      "explodeDirection": [
+        -0.999,
+        -0.05,
+        0
+      ],
+      "explodeDistance": 0.28
+    },
+    {
+      "nodeName": "front-brake",
+      "partId": "front-brake",
+      "explodeDirection": [
+        0.327,
+        0.14,
+        -0.935
+      ],
+      "explodeDistance": 0.22
+    },
+    {
+      "nodeName": "rear-brake",
+      "partId": "rear-brake",
+      "explodeDirection": [
+        -0.329,
+        0.094,
+        -0.94
+      ],
+      "explodeDistance": 0.22
+    },
+    {
+      "nodeName": "crankset",
+      "partId": "crankset",
+      "explodeDirection": [
+        0.099,
+        -0.099,
+        0.99
+      ],
+      "explodeDistance": 0.25
+    },
+    {
+      "nodeName": "bottom-bracket",
+      "partId": "bottom-bracket",
+      "explodeDirection": [
+        0,
+        -0.981,
+        0.196
+      ],
+      "explodeDistance": 0.14
+    },
+    {
+      "nodeName": "chain",
+      "partId": "chain",
+      "explodeDirection": [
+        0,
+        -0.243,
+        0.97
+      ],
+      "explodeDistance": 0.38
+    },
+    {
+      "nodeName": "cassette",
+      "partId": "cassette",
+      "explodeDirection": [
+        -0.243,
+        0,
+        0.97
+      ],
+      "explodeDistance": 0.34
+    },
+    {
+      "nodeName": "front-derailleur",
+      "partId": "front-derailleur",
+      "explodeDirection": [
+        0,
+        -0.41,
+        0.912
+      ],
+      "explodeDistance": 0.32
+    },
+    {
+      "nodeName": "rear-derailleur",
+      "partId": "rear-derailleur",
+      "explodeDirection": [
+        -0.293,
+        -0.461,
+        0.838
+      ],
+      "explodeDistance": 0.36
+    }
+  ]
+}

@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" role="img" aria-labelledby="title desc">
+  <title id="title">Hydraulic disc brake caliper cross-section</title>
+  <desc id="desc">Cross-section of a Shimano flat-mount hydraulic disc caliper showing the rotor between two pads, backing plates, pistons, pad spring and service limits: replace pads at 0.5 millimetres friction thickness or less, and the rotor at 1.5 millimetres or less.</desc>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0V24" fill="none" stroke="#1d2833" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="rotor" x1="0" x2="1">
+      <stop offset="0" stop-color="#eff4f8"/><stop offset=".48" stop-color="#9aa8b6"/><stop offset="1" stop-color="#657382"/>
+    </linearGradient>
+    <linearGradient id="friction" x1="0" x2="1">
+      <stop offset="0" stop-color="#ffc57f"/><stop offset="1" stop-color="#e99748"/>
+    </linearGradient>
+    <linearGradient id="piston" x1="0" x2="1">
+      <stop offset="0" stop-color="#496074"/><stop offset="1" stop-color="#293b4d"/>
+    </linearGradient>
+    <style>
+      .eyebrow{font:700 10px/1 system-ui,'Segoe UI',sans-serif;letter-spacing:2.2px;fill:#c8f24b}
+      .h1{font:700 22px/1.1 system-ui,'Segoe UI',sans-serif;fill:#f1f5f8;letter-spacing:-.3px}
+      .label{font:700 10px/1 system-ui,'Segoe UI',sans-serif;letter-spacing:1.4px;fill:#dbe3ea}
+      .label-lime{font:700 10px/1 system-ui,'Segoe UI',sans-serif;letter-spacing:1.4px;fill:#c8f24b}
+      .label-muted{font:600 9px/1.2 system-ui,'Segoe UI',sans-serif;letter-spacing:1px;fill:#8795a3}
+      .small{font:500 10px/1.45 system-ui,'Segoe UI',sans-serif;fill:#8f9ca9}
+      .small-strong{font:600 10.5px/1.4 system-ui,'Segoe UI',sans-serif;fill:#d8e0e8}
+      .big{font:800 25px/1 system-ui,'Segoe UI',sans-serif;fill:#c8f24b;letter-spacing:-.5px}
+      .big-warn{font:800 25px/1 system-ui,'Segoe UI',sans-serif;fill:#ffc57f;letter-spacing:-.5px}
+      .leader{stroke:#667787;stroke-width:1.2;fill:none}
+      .accent{stroke:#c8f24b;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+      .accent-warn{stroke:#ffc57f;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+    </style>
+  </defs>
+
+  <rect width="800" height="460" rx="18" fill="#0c1117"/>
+  <rect x="14" y="14" width="772" height="432" rx="14" fill="url(#grid)" opacity=".5"/>
+  <rect x="14" y="14" width="772" height="432" rx="14" fill="none" stroke="#26323e"/>
+
+  <text x="38" y="44" class="eyebrow">HYDRAULIC DISC BRAKE / SECTION VIEW</text>
+  <text x="38" y="70" class="h1">Pads, pistons and rotor clearance</text>
+  <text x="610" y="44" class="label-muted">REFERENCE · SHIMANO BR-R7170</text>
+
+  <!-- CALIPER BODY -->
+  <rect x="274" y="112" width="252" height="228" rx="28" fill="#1b2631" stroke="#7d8c9b" stroke-width="2.2"/>
+  <!-- top/bottom slot notches -->
+  <rect x="391" y="110" width="18" height="38" fill="#0c1117"/>
+  <rect x="391" y="304" width="18" height="38" fill="#0c1117"/>
+  <!-- cavity -->
+  <rect x="300" y="138" width="200" height="176" rx="16" fill="#0c1117" stroke="#314251"/>
+  <!-- hydraulic ports hint -->
+  <path d="M254 182h20M254 272h20M526 182h20M526 272h20" stroke="#4e5e6e" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="254" cy="182" r="6" fill="#7c8b99"/><circle cx="254" cy="272" r="6" fill="#7c8b99"/>
+  <circle cx="546" cy="182" r="6" fill="#7c8b99"/><circle cx="546" cy="272" r="6" fill="#7c8b99"/>
+
+  <!-- pistons (two per side) -->
+  <g>
+    <rect x="310" y="158" width="30" height="46" rx="6" fill="url(#piston)" stroke="#8c9aa8" stroke-width="1.2"/>
+    <rect x="310" y="248" width="30" height="46" rx="6" fill="url(#piston)" stroke="#8c9aa8" stroke-width="1.2"/>
+    <rect x="460" y="158" width="30" height="46" rx="6" fill="url(#piston)" stroke="#8c9aa8" stroke-width="1.2"/>
+    <rect x="460" y="248" width="30" height="46" rx="6" fill="url(#piston)" stroke="#8c9aa8" stroke-width="1.2"/>
+    <!-- seals -->
+    <path d="M312 170v8M312 266v8M488 170v8M488 266v8" stroke="#637485" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- pads -->
+  <g>
+    <rect x="342" y="160" width="18" height="132" rx="4" fill="#768696" stroke="#aab7c4" stroke-width="1"/>
+    <rect x="342" y="160" width="18" height="22" rx="4" fill="#8d9cab"/>
+    <path d="M342 190h18M342 232h18M342 274h18" stroke="#5a6b7b" stroke-width="1.2"/>
+    <rect x="359" y="172" width="23" height="108" rx="4" fill="url(#friction)" stroke="#ffd9a8" stroke-width="1"/>
+    <rect x="440" y="160" width="18" height="132" rx="4" fill="#768696" stroke="#aab7c4" stroke-width="1"/>
+    <rect x="440" y="160" width="18" height="22" rx="4" fill="#8d9cab"/>
+    <path d="M440 190h18M440 232h18M440 274h18" stroke="#5a6b7b" stroke-width="1.2"/>
+    <rect x="418" y="172" width="23" height="108" rx="4" fill="url(#friction)" stroke="#ffd9a8" stroke-width="1"/>
+  </g>
+
+  <!-- pad spring -->
+  <path d="M363 148l9-8 9 12 9-12 9 12 9-12 9 12 9-12 9 12 9-12 9 12 9-12 9 8" class="accent" stroke-width="2"/>
+  <circle cx="363" cy="149" r="2.6" fill="#c8f24b"/><circle cx="441" cy="149" r="2.6" fill="#c8f24b"/>
+
+  <!-- rotor -->
+  <rect x="390" y="94" width="20" height="262" rx="8" fill="url(#rotor)" stroke="#f1f6fa" stroke-width="1.4"/>
+  <path d="M400 100v250" stroke="#5c6c7b" stroke-width="1" stroke-dasharray="3 5" opacity=".7"/>
+  <text x="400" y="372" text-anchor="middle" class="label">ROTOR</text>
+
+  <!-- pressure arrows -->
+  <path d="M286 224h16m-6-6 6 6-6 6" class="accent" stroke-width="2"/>
+  <path d="M286 260h16m-6-6 6 6-6 6" class="accent" stroke-width="2" opacity=".55"/>
+  <path d="M514 224h-16m6-6-6 6 6 6" class="accent" stroke-width="2"/>
+  <path d="M514 260h-16m6-6-6 6 6 6" class="accent" stroke-width="2" opacity=".55"/>
+  <text x="286" y="210" text-anchor="middle" class="label-muted">PUSH</text>
+  <text x="501" y="210" text-anchor="middle" class="label-muted">PUSH</text>
+
+  <!-- callout labels on caliper -->
+  <path d="M327 330v6h-28v-10" class="leader"/>
+  <text x="286" y="345" class="label-muted">CALIPER BODY</text>
+  <path d="M351 176 322 100h-40" class="leader"/>
+  <text x="198" y="97" class="label">BACKING PLATE</text>
+  <path d="M370 168 432 92" class="leader"/>
+  <text x="437" y="89" class="label">PAD SPRING</text>
+  <path d="M388 190 356 92" class="leader"/>
+  <text x="304" y="89" class="label">FRICTION MATERIAL</text>
+
+  <!-- LEFT: pad wear limit -->
+  <g>
+    <rect x="38" y="112" width="202" height="86" rx="12" fill="#121b24" stroke="#3c4c3a" stroke-width="1.3"/>
+    <text x="54" y="138" class="big">0.5 mm</text>
+    <text x="54" y="156" class="label-lime">PAD SERVICE LIMIT</text>
+    <text x="54" y="171" class="small">Replace pads when friction</text>
+    <text x="54" y="184" class="small">material is 0.5 mm or less.</text>
+  </g>
+  <!-- LEFT: piston service -->
+  <g>
+    <rect x="38" y="212" width="202" height="86" rx="12" fill="#121b24" stroke="#2b3a49" stroke-width="1.3"/>
+    <text x="54" y="237" class="label">CLEAN &amp; RETRACT</text>
+    <text x="54" y="254" class="small">Push pistons squarely with</text>
+    <text x="54" y="267" class="small">a clean plastic pad spreader.</text>
+    <text x="54" y="285" class="small" style="fill:#ffc57f">Never pry with metal.</text>
+    <path d="M240 244h30l10-10" class="leader"/>
+  </g>
+
+  <!-- RIGHT: rotor limit -->
+  <g>
+    <rect x="566" y="112" width="196" height="86" rx="12" fill="#121b24" stroke="#5a4b33" stroke-width="1.3"/>
+    <text x="582" y="138" class="big-warn">1.5 mm</text>
+    <text x="582" y="156" class="label" style="fill:#ffc57f">ROTOR SERVICE LIMIT</text>
+    <text x="582" y="171" class="small">Replace if 1.5 mm or less,</text>
+    <text x="582" y="184" class="small">cracked or deformed.</text>
+  </g>
+  <!-- RIGHT: mineral oil -->
+  <g>
+    <rect x="566" y="212" width="196" height="86" rx="12" fill="#121b24" stroke="#2b3a49" stroke-width="1.3"/>
+    <text x="582" y="237" class="label">MINERAL OIL ONLY</text>
+    <text x="582" y="254" class="small">Shimano hydraulic systems</text>
+    <text x="582" y="267" class="small">use mineral oil. Never mix</text>
+    <text x="582" y="280" class="small">with DOT brake fluid.</text>
+    <text x="582" y="293" class="small" style="fill:#7bd5ff">Bleed = workshop job.</text>
+  </g>
+  <path d="M566 154H552V100H412" class="leader"/>
+  <path d="M410 356h152v-8" class="leader"/>
+
+  <!-- bottom caution cards -->
+  <g>
+    <rect x="38" y="378" width="352" height="54" rx="11" fill="#171510" stroke="#5a4b33"/>
+    <circle cx="62" cy="405" r="12" fill="none" stroke="#ffc57f" stroke-width="1.8"/>
+    <path d="M62 398v8M62 410v.4" stroke="#ffc57f" stroke-width="2.2" stroke-linecap="round"/>
+    <text x="84" y="400" class="small-strong">Keep it clean</text>
+    <text x="84" y="415" class="small">Oil, grease or chain lube on pads or rotor? Replace pads, clean rotor.</text>
+
+    <rect x="410" y="378" width="352" height="54" rx="11" fill="#171510" stroke="#5a4b33"/>
+    <circle cx="434" cy="405" r="12" fill="none" stroke="#ffc57f" stroke-width="1.8"/>
+    <path d="M434 398v8M434 410v.4" stroke="#ffc57f" stroke-width="2.2" stroke-linecap="round"/>
+    <text x="456" y="400" class="small-strong">Stop-riding signs</text>
+    <text x="456" y="415" class="small">Lever to the bar, fluid leak, cracks or no firm brake? Get it serviced.</text>
+  </g>
+</svg>

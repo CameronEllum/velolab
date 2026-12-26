@@ -1,0 +1,8 @@
+[
+  { "id": "frameset", "label": "Frameset", "blurb": "Frame, fork and seatpost" },
+  { "id": "cockpit", "label": "Cockpit", "blurb": "Handlebar, stem and controls" },
+  { "id": "contact", "label": "Contact points", "blurb": "Saddle and riding interface" },
+  { "id": "wheels", "label": "Wheels", "blurb": "Tubeless-ready road wheels" },
+  { "id": "brakes", "label": "Brakes", "blurb": "Hydraulic disc system" },
+  { "id": "drivetrain", "label": "Drivetrain", "blurb": "Crank, chain, gears and derailleurs" }
+]

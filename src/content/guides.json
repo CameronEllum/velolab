@@ -1,0 +1,216 @@
+[
+  {
+    "id": "wheel-thru-axle",
+    "title": "Remove & reinstall a thru-axle wheel",
+    "partIds": ["front-wheel", "rear-wheel"],
+    "applicability": "12 mm thru-axle road wheels with hydraulic disc brakes (the reference bike's front and rear). Axle head type, thread and torque vary — follow your frame and fork maker's exact instructions.",
+    "summary": "A clean, correctly torqued thru-axle keeps the hub seated and the brake rotor aligned. This guide walks through safe removal and refitting without disturbing the brake pads.",
+    "difficulty": "Easy",
+    "time": "5–10 min",
+    "tools": [
+      "Correct thru-axle hex key or lever tool (often 5 mm or 6 mm, or maker-specific)",
+      "Torque wrench covering the frame/fork maker's axle torque value",
+      "Clean lint-free rags",
+      "Brake pad spacer for hydraulic disc brakes",
+      "Light waterproof grease only if the axle or frame maker specifies it"
+    ],
+    "consumables": [
+      "A little approved grease for the thru-axle threads (optional, per manufacturer)"
+    ],
+    "prerequisites": [
+      "If the bike was just ridden, let the disc rotor cool before touching it.",
+      "For the rear wheel, shift the chain onto the smallest cog before removal to make refitting easier."
+    ],
+    "warnings": [
+      { "severity": "danger", "text": "Never squeeze a hydraulic brake lever with the wheel removed. It closes the pads and makes refitting difficult. Fit a clean pad spacer instead." },
+      { "severity": "info", "text": "Use the frame or fork manufacturer's torque value for your thru-axle. Do not guess a value from another bike." }
+    ],
+    "hero": {
+      "src": "assets/diagrams/wheel-thru-axle.svg",
+      "alt": "Exploded side-view diagram of a thru-axle front wheel showing the dropout, hub, disc rotor, thru-axle and the direction to slide each part.",
+      "caption": "Axial order of a thru-axle wheel: dropout, hub with rotor, second dropout, then the axle. Always reseat the hub fully before torquing."
+    },
+    "steps": [
+      {
+        "title": "Support the bike and release the axle",
+        "body": "Lift the bike by the saddle or put it in a repair stand so the wheel is supported. Identify your thru-axle type: a lever, a fixed hex head, or a removable handle. Turn it counterclockwise to unthread while holding the wheel with your free hand, then pull the axle straight out. Keep any washers, springs or end caps with the wheel."
+      },
+      {
+        "title": "Lift the wheel clear",
+        "body": "For the front wheel, lower the wheel until it clears the fork ends and slide it forward out of the caliper. For the rear, push the derailleur cage forward or back by hand to slacken the chain, then lower the wheel out. Do not let the rotor or cassette strike the frame."
+      },
+      {
+        "title": "Inspect, then clean the mating surfaces",
+        "body": "Wipe the axle, dropout faces and hub end caps. Check the axle for bends or damaged threads and look for debris in the dropout threads. Lightly grease the axle threads only if the frame or fork maker allows it. Check that the rotor is straight and its mounting bolts or lockring are secure."
+      },
+      {
+        "title": "Refit the wheel and seat the hub",
+        "body": "Lower the rear wheel onto the smallest cog with the derailleur pushed aside, or guide the front rotor into the caliper slot. Slide the hub fully into both dropouts, then push the axle through by hand. It should pass without force — if it binds, a hub end cap or brake pad may have shifted.",
+        "figure": {
+          "src": "assets/diagrams/wheel-seating.svg",
+          "alt": "Cross-section diagram of the wheel hub seated in the fork dropouts with the thru-axle running through, and callouts for the pad spacer, rotor gap and correct axle torque.",
+          "caption": "Both hub end caps must sit fully in the dropouts before the thru-axle is tightened. With the wheel out, keep a pad spacer in the caliper."
+        }
+      },
+      {
+        "title": "Tighten to specification and check",
+        "body": "Thread the axle clockwise by hand until it seats, then tighten with the correct tool to the frame or fork maker's specified torque. Spin the wheel: it should turn freely without a continuous rotor rub. Squeeze the brake lever a few times to reset the pads, then check that the wheel is centred, any lever is closed correctly, and nothing touches the spokes or frame.",
+        "warning": { "severity": "caution", "text": "If the wheel wobbles, the rotor rubs continuously, or the axle will not reach its specified torque, stop and have the bike inspected." }
+      }
+    ],
+    "sources": ["park-wheel", "shimano-brake"],
+    "lastReviewed": "2026-12-26",
+    "status": "reviewed"
+  },
+  {
+    "id": "disc-brake-pads",
+    "title": "Inspect & replace hydraulic disc brake pads",
+    "partIds": ["front-brake", "rear-brake"],
+    "applicability": "Shimano 105 hydraulic disc brakes with BR-R7170 flat-mount calipers (reference build). Pad shape, retaining hardware and wear limits vary by caliper — confirm the exact caliper marking and Shimano dealer manual before starting.",
+    "summary": "Pads are a wear item and the easiest brake component to check. This guide covers measuring wear, replacing pads safely, and confirming the rotor runs clear afterwards.",
+    "difficulty": "Intermediate",
+    "time": "20–30 min per caliper",
+    "tools": [
+      "Hex keys for the wheel, caliper and pad retaining pin/bolt as fitted",
+      "Torque wrench for the thru-axle and caliper mounting bolts",
+      "Clean plastic pad spreader or tyre lever",
+      "Clean lint-free rags and isopropyl alcohol for the rotor only",
+      "Nitrile gloves",
+      "Brake cleaner approved for disc brake rotors"
+    ],
+    "consumables": [
+      "Replacement pads specified for the caliper — BR-R7170 reference: L05A-RF resin with cooling fins (verify the pad marking)",
+      "A brake pad retaining pin or bolt if the old one is damaged or single-use"
+    ],
+    "prerequisites": [
+      "Read the Shimano dealer manual for BR-R7170 before starting.",
+      "If the lever feels spongy, fluid is leaking, or you are unsure about hydraulic work, have a qualified mechanic service the brakes."
+    ],
+    "warnings": [
+      { "severity": "danger", "text": "Shimano hydraulic brakes use mineral oil. Never mix in DOT brake fluid or petroleum products. If the system needs bleeding or shows a leak, have it serviced by a qualified mechanic and confirm braking in a safe area before riding." },
+      { "severity": "caution", "text": "Do not let oil, grease, chain lube or spray touch the pads or rotor. Contaminated pads usually need to be replaced." },
+      { "severity": "info", "text": "Shimano BR-R7170 pads must be replaced when friction material is 0.5 mm thick or less. Replace pads as a pair in each caliper." }
+    ],
+    "hero": {
+      "src": "assets/diagrams/disc-brake-caliper.svg",
+      "alt": "Cross-section diagram of a hydraulic disc brake caliper showing the rotor, two pads with friction material and backing plates, pistons and caliper body, with wear-limit callouts.",
+      "caption": "Pad wear is measured on the friction material, not the metal backing plate. The rotor sits between the two pads with a small clearance on each side."
+    },
+    "steps": [
+      {
+        "title": "Inspect the pads before disassembly",
+        "body": "With the wheel installed, shine a light into the caliper from above and look at both pads. Each has friction material bonded to a metal backing plate. Replace pads at 0.5 mm friction thickness or less, or if one pad is worn unevenly. Check the rotor at the same time: replace it if cracked, deformed, or 1.5 mm thick or less."
+      },
+      {
+        "title": "Remove the wheel and fit a pad spacer",
+        "body": "Let the rotor cool, then remove the wheel following the thru-axle guide. Slide a clean pad spreader into the caliper immediately. This holds the pistons apart and prevents an accidental lever squeeze from closing the pads.",
+        "warning": { "severity": "caution", "text": "Never squeeze the brake lever with the wheel or pad spacer removed." }
+      },
+      {
+        "title": "Remove the old pads",
+        "body": "Put on nitrile gloves. Remove the pad retaining pin or bolt and the pad spring or clip, noting their orientation. Pull both pads straight out with clean fingers or padded pliers. Keep the old pads over a tray so you can compare them with the new ones.",
+        "figure": {
+          "src": "assets/diagrams/pad-service-sequence.svg",
+          "alt": "Three-panel service sequence showing the pad retaining pin being removed, the caliper pistons being pushed back with a plastic spreader, and the new pads with spring being slid into the caliper.",
+          "caption": "The service sequence: retain the spring orientation, retract the pistons squarely, then fit the new pads as a pair."
+        }
+      },
+      {
+        "title": "Clean the caliper and retract the pistons",
+        "body": "Wipe dirt from the caliper body and around the piston edges with a rag lightly dampened with isopropyl alcohol. Use a clean plastic pad spreader to push each piston squarely back into its bore. Never use a metal screwdriver against the piston face, and never let petroleum products touch the seals.",
+        "warning": { "severity": "danger", "text": "If a piston will not retract squarely, feels gritty, or fluid appears around a seal, stop. Do not force it — have the caliper serviced." }
+      },
+      {
+        "title": "Install the new pads and spring",
+        "body": "Clip the pad spring onto the new pads with the finned backing plates oriented exactly as shown in the Shimano dealer manual. Slide the pads into the caliper so the spring sits between them, then refit the retaining pin or bolt and secure it as specified. Confirm both pads are fully seated and the spring is not pinched."
+      },
+      {
+        "title": "Refit the wheel and check rotor clearance",
+        "body": "Remove the pad spacer. Refit the wheel with the rotor passing between the pads, then tighten the thru-axle to specification. Pump the brake lever several times until it feels firm. Spin the wheel and check for daylight on both sides of the rotor. If it rubs continuously, loosen the caliper mounting bolts slightly, hold the brake on, retighten evenly to the manufacturer's torque, and recheck."
+      },
+      {
+        "title": "Bed in and test in a safe place",
+        "body": "On a quiet road away from traffic, follow the brake manufacturer's bed-in procedure: make a series of moderate stops from walking pace, increasing effort gradually while avoiding full stops at first. Do not ride in traffic until the lever is firm and the brake stops the bike smoothly and quietly.",
+        "warning": { "severity": "caution", "text": "If the lever pulls to the bar, fluid is leaking, or the brake continues to howl, grind or grab unpredictably, stop riding and have the system checked." }
+      }
+    ],
+    "sources": ["shimano-brake"],
+    "lastReviewed": "2026-12-26",
+    "status": "reviewed"
+  },
+  {
+    "id": "chain-wear",
+    "title": "Check chain wear & replace a worn chain",
+    "partIds": ["chain", "cassette"],
+    "applicability": "12-speed road derailleur drivetrains. Reference build: Shimano 105 Di2 RD-R7150 with a 12-speed chain. Always use the chain, quick link and sizing procedure specified for your exact drivetrain.",
+    "summary": "Most 11- and 12-speed chains should be replaced at or before 0.5% elongation. Catching wear early protects the cassette and chainrings, and correct routing keeps shifting crisp and safe.",
+    "difficulty": "Beginner–Intermediate",
+    "time": "20–30 min",
+    "tools": [
+      "Chain wear checker (for example Park Tool CC-4 series or CC-3.2)",
+      "Chain tool or quick-link pliers compatible with your chain",
+      "Replacement 12-speed chain specified for your drivetrain",
+      "New quick link or joining pin of the exact type specified for the chain",
+      "Clean rags, degreaser and bicycle chain lubricant",
+      "Ruler or tape measure if using the drivetrain maker's sizing method"
+    ],
+    "consumables": [
+      "12-speed chain and matching quick link",
+      "Bicycle chain lubricant"
+    ],
+    "prerequisites": [
+      "Clean and degrease the chain before measuring wear.",
+      "Have the Shimano dealer manual for your rear derailleur open for chain length and routing.",
+      "Check the chain for cracks, rust or damaged plates before deciding to reuse it."
+    ],
+    "warnings": [
+      { "severity": "caution", "text": "A broken or badly joined chain can cause a crash. Use only the quick link or joining pin specified for your chain, and do not ride until the joining link is fully seated and the chain runs freely." },
+      { "severity": "caution", "text": "Route the chain through the rear derailleur cage exactly as the manufacturer shows. On Shimano derailleurs with a derailment-prevention plate, the wrong routing can damage the chain or derailleur." },
+      { "severity": "info", "text": "A worn chain wears the cassette and chainrings faster. If a new chain skips on one cog, the cassette may also need replacement." }
+    ],
+    "hero": {
+      "src": "assets/diagrams/chain-wear.svg",
+      "alt": "Diagram comparing a chain measuring 0.5% elongation with a chain checker gauge, showing gauge tips at 0.5%, 0.75% and 1.0% wear zones and a replacement callout for 11 and 12 speed chains.",
+      "caption": "Measure elongation at several points on a clean chain. For most 11- and 12-speed drivetrains, replace at or before 0.5% wear."
+    },
+    "steps": [
+      {
+        "title": "Clean the chain",
+        "body": "Wipe the chain with a clean rag and a suitable drivetrain degreaser, then let it dry. Measurements are more consistent on a clean chain. While cleaning, inspect for rust, kinks, cracked plates or protruding pins."
+      },
+      {
+        "title": "Measure elongation in several places",
+        "body": "Use a chain checker according to its instructions. A Park Tool CC-4 style tool indicates 0.5%, 0.75% and 1.0% wear; a CC-3.2 uses the 0.5% side for 11- and 12-speed chains and the 0.75% side for 5- to 10-speed chains. Check at several points around the loop because wear can be uneven. For most 11- and 12-speed chains, replace at or before 0.5%; always use the chain maker's stated limit if it differs."
+      },
+      {
+        "title": "Decide whether to replace",
+        "body": "If the checker shows less than the replacement limit, relubricate the chain and keep riding. If it reaches the limit, replace the chain now. Waiting for shifting problems means the cassette and chainrings wear too."
+      },
+      {
+        "title": "Remove the old chain and size the new one",
+        "body": "If the chain has a quick link, open it with quick-link pliers; otherwise use a chain tool to push out a pin. Count the links or size the new chain using the drivetrain maker's exact procedure. For Shimano Di2 derailleurs, use the chain-length method in the Shimano dealer manual. A chain that is too short can damage the derailleur; one that is too long can shift poorly."
+      },
+      {
+        "title": "Route the chain correctly",
+        "body": "Thread the chain around the chainrings and front derailleur, then through the rear derailleur cage exactly as shown in the Shimano dealer manual. On Shimano rear derailleurs with a chain derailment-prevention plate, the chain must run on the correct side of the plate. Both jockey wheels must sit inside the chain loop.",
+        "figure": {
+          "src": "assets/diagrams/chain-routing.svg",
+          "alt": "Schematic of a double chainring drivetrain showing the chain path over the cassette, around the upper and lower jockey wheels, and around the front chainrings, with road and bottom-run arrows.",
+          "caption": "Follow the chain path from the cassette through both jockey wheels, under the chainstay, and around the chainrings. Confirm routing against the exact Shimano dealer manual."
+        }
+      },
+      {
+        "title": "Join the chain with the specified quick link",
+        "body": "Fit the new quick link with its arrow or marking facing the direction of chain travel as shown by the maker. Push the plates together and bring the link to the top of the cassette, then apply firm upward pedal pressure while holding the rear wheel — or use quick-link pliers gently — until the link seats with a click. Never reuse a quick link marked as single-use."
+      },
+      {
+        "title": "Check the join and test the gears",
+        "body": "Backpedal slowly and watch the quick link pass through the cage. It should flex as freely as the other links. Shift through every gear on a workstand and listen for unusual noise. Lubricate the chain, wipe off excess, then test ride in a safe place. If the new chain skips on a cog under load, have the cassette checked.",
+        "warning": { "severity": "caution", "text": "Do not ride if the quick link is not fully seated or a link remains stiff. A stiff link can catch on the derailleur or jump a gear." }
+      }
+    ],
+    "sources": ["park-chain-wear", "park-cc4", "shimano-rd"],
+    "lastReviewed": "2026-12-26",
+    "status": "reviewed"
+  }
+]
