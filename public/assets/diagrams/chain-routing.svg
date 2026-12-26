@@ -16,7 +16,7 @@
       .h1{font:700 22px/1.1 system-ui,'Segoe UI',sans-serif;fill:#f1f5f8;letter-spacing:-.3px}
       .label{font:700 10px/1 system-ui,'Segoe UI',sans-serif;letter-spacing:1.3px;fill:#dbe3ea}
       .label-lime{font:700 10px/1 system-ui,'Segoe UI',sans-serif;letter-spacing:1.3px;fill:#c8f24b}
-      .label-muted{font:600 9px/1.2 system-ui,'Segoe UI',sans-serif;letter-spacing:1px;fill:#8795a3}
+      .label-muted{font:600 9px/1.2 system-ui,'Segoe UI',sans-serif;letter-spacing:1px;fill:#93a1af}
       .small{font:500 10px/1.45 system-ui,'Segoe UI',sans-serif;fill:#8f9ca9}
       .small-strong{font:600 10.5px/1.35 system-ui,'Segoe UI',sans-serif;fill:#d8e0e8}
       .leader{stroke:#6a7a89;stroke-width:1.2;fill:none}
@@ -30,121 +30,115 @@
 
   <text x="38" y="44" class="eyebrow">DRIVETRAIN / CHAIN ROUTING</text>
   <text x="38" y="70" class="h1">Chain path through the rear derailleur</text>
-  <text x="594" y="44" class="label-muted">SCHEMATIC · DRIVE SIDE VIEW</text>
+  <text x="762" y="44" text-anchor="end" class="label-muted">SCHEMATIC · DRIVE SIDE VIEW</text>
 
   <!-- main panel -->
-  <rect x="38" y="90" width="606" height="296" rx="12" fill="#0f1820" fill-opacity=".66" stroke="#283542"/>
+  <rect x="38" y="90" width="724" height="252" rx="12" fill="#0f1820" fill-opacity=".66" stroke="#283542"/>
 
-  <!-- derailleur cage hint behind -->
-  <line x1="588" y1="292" x2="540" y2="352" stroke="#4f6173" stroke-width="18" stroke-linecap="round" opacity=".38"/>
+  <!-- derailleur cage hint behind chain -->
+  <line x1="630" y1="250" x2="590" y2="296" stroke="#4f6173" stroke-width="16" stroke-linecap="round" opacity=".38"/>
 
   <!-- front derailleur cage hint -->
-  <g opacity=".9">
-    <rect x="252" y="136" width="86" height="9" rx="4.5" fill="#748696" transform="rotate(4 252 136)"/>
-    <rect x="256" y="178" width="86" height="9" rx="4.5" fill="#748696" transform="rotate(4 256 178)"/>
-    <rect x="262" y="150" width="16" height="34" rx="5" fill="#435465" transform="rotate(4 262 150)"/>
+  <g opacity=".92">
+    <rect x="232" y="118" width="92" height="9" rx="4.5" fill="#748696" transform="rotate(4 232 118)"/>
+    <rect x="236" y="160" width="92" height="9" rx="4.5" fill="#748696" transform="rotate(4 236 160)"/>
+    <rect x="244" y="132" width="16" height="34" rx="5" fill="#435465" transform="rotate(4 244 132)"/>
   </g>
+  <text x="338" y="110" class="label-muted">FRONT DERAILLEUR CAGE</text>
+  <path d="M348 115 322 132" class="leader"/>
 
   <!-- chainrings -->
   <g>
-    <!-- big ring -->
-    <circle cx="230" cy="255" r="92" fill="url(#ring)" stroke="#8a99a8" stroke-width="2.4"/>
-    <circle cx="230" cy="255" r="70" fill="#0d151d" stroke="#3e4f60" stroke-width="1.5"/>
-    <!-- small ring -->
-    <circle cx="230" cy="255" r="62" fill="none" stroke="#9eacb9" stroke-width="2" stroke-dasharray="5 4"/>
-    <!-- chainring teeth hint outer -->
-    <circle cx="230" cy="255" r="97" fill="none" stroke="#586a7b" stroke-width="5" stroke-dasharray="3 9"/>
+    <circle cx="180" cy="225" r="80" fill="url(#ring)" stroke="#8a99a8" stroke-width="2.2"/>
+    <circle cx="180" cy="225" r="84.5" fill="none" stroke="#586a7b" stroke-width="5" stroke-dasharray="3 9"/>
+    <circle cx="180" cy="225" r="56" fill="#0d151d" stroke="#3e4f60" stroke-width="1.5"/>
+    <circle cx="180" cy="225" r="48" fill="none" stroke="#9eacb9" stroke-width="2" stroke-dasharray="5 4"/>
     <!-- spider -->
-    <g stroke="#708292" stroke-width="7" stroke-linecap="round">
-      <path d="M230 255 292 234M230 255 196 199M230 255 172 284M230 255 246 313"/>
+    <g stroke="#708292" stroke-width="6" stroke-linecap="round">
+      <path d="M180 225 232 202M180 225 155 176M180 225 130 246M180 225 198 272"/>
     </g>
-    <circle cx="230" cy="255" r="17" fill="#2a3948" stroke="#9eacb9" stroke-width="2"/>
+    <circle cx="180" cy="225" r="15" fill="#2a3948" stroke="#9eacb9" stroke-width="2"/>
     <!-- crank arm -->
-    <line x1="230" y1="255" x2="306" y2="310" stroke="#aebbc8" stroke-width="11" stroke-linecap="round"/>
-    <circle cx="230" cy="255" r="7" fill="#c8f24b"/>
-    <circle cx="306" cy="310" r="9" fill="#2a3948" stroke="#aebbc8" stroke-width="2"/>
-    <text x="94" y="150" class="label">CHAINRINGS</text>
-    <path d="M150 156 208 208" class="leader"/>
+    <line x1="180" y1="225" x2="252" y2="280" stroke="#aebbc8" stroke-width="10" stroke-linecap="round"/>
+    <circle cx="180" cy="225" r="6.5" fill="#c8f24b"/>
+    <circle cx="252" cy="280" r="8.5" fill="#2a3948" stroke="#aebbc8" stroke-width="2"/>
+    <text x="54" y="122" class="label">CHAINRINGS</text>
+    <path d="M108 128 146 172" class="leader"/>
+    <text x="48" y="332" class="label-muted">WRAPS AROUND CHAINRING FRONT</text>
   </g>
 
   <!-- cassette -->
   <g>
-    <circle cx="600" cy="220" r="52" fill="url(#cassette)" stroke="#8d9cab" stroke-width="2"/>
-    <circle cx="600" cy="220" r="41" fill="none" stroke="#6c7d8e" stroke-width="1.6"/>
-    <circle cx="600" cy="220" r="31" fill="none" stroke="#5a6a7a" stroke-width="1.4"/>
-    <circle cx="600" cy="220" r="22" fill="#13202a" stroke="#9aa8b6" stroke-width="1.6"/>
-    <circle cx="600" cy="220" r="8" fill="#c8f24b"/>
-    <text x="630" y="128" class="label">CASSETTE</text>
-    <path d="M600 122v39" class="leader"/>
+    <circle cx="640" cy="195" r="44" fill="url(#cassette)" stroke="#8d9cab" stroke-width="2"/>
+    <circle cx="640" cy="195" r="35" fill="none" stroke="#6c7d8e" stroke-width="1.6"/>
+    <circle cx="640" cy="195" r="26" fill="none" stroke="#5a6a7a" stroke-width="1.4"/>
+    <circle cx="640" cy="195" r="18" fill="#13202a" stroke="#9aa8b6" stroke-width="1.6"/>
+    <circle cx="640" cy="195" r="6.5" fill="#c8f24b"/>
+    <text x="640" y="113" text-anchor="middle" class="label">CASSETTE</text>
+    <path d="M640 119V146" class="leader"/>
   </g>
 
   <!-- jockey wheels -->
   <g>
-    <circle cx="588" cy="292" r="22" fill="#172531" stroke="#aab7c3" stroke-width="2.2"/>
-    <circle cx="588" cy="292" r="8" fill="#3a4b5b" stroke="#c8d3dd"/>
-    <circle cx="540" cy="352" r="22" fill="#172531" stroke="#aab7c3" stroke-width="2.2"/>
-    <circle cx="540" cy="352" r="8" fill="#3a4b5b" stroke="#c8d3dd"/>
-    <text x="626" y="300" class="label">UPPER JOCKEY</text>
-    <path d="M616 294h6" class="leader"/>
-    <text x="440" y="392" class="label">LOWER JOCKEY</text>
-    <path d="M532 366 520 384" class="leader"/>
-    <text x="636" y="326" class="label-muted">CAGE</text>
-    <path d="M594 320h36v-8" class="leader"/>
+    <circle cx="630" cy="250" r="20" fill="#172531" stroke="#aab7c3" stroke-width="2.2"/>
+    <circle cx="630" cy="250" r="7" fill="#3a4b5b" stroke="#c8d3dd"/>
+    <circle cx="590" cy="296" r="20" fill="#172531" stroke="#aab7c3" stroke-width="2.2"/>
+    <circle cx="590" cy="296" r="7" fill="#3a4b5b" stroke="#c8d3dd"/>
+
+    <text x="666" y="246" class="label">UPPER JOCKEY</text>
+    <path d="M662 243 651 248" class="leader"/>
+    <text x="668" y="292" class="label">PULLEY CAGE</text>
+    <path d="M664 287 612 270" class="leader"/>
+    <text x="612" y="332" class="label">LOWER JOCKEY</text>
+    <path d="M612 326 597 313" class="leader"/>
   </g>
 
   <!-- chain path -->
   <g>
-    <path d="M230 163 L600 168 A 52 52 0 1 1 561 252 L 588 270 A 22 22 0 0 1 588 314 L 556 338 A 22 22 0 0 1 540 374 L 230 347 A 92 92 0 0 0 230 163 Z"
+    <path d="M180 146 L640 151 A 44 44 0 1 1 606 223 L630 230 A 20 20 0 0 1 630 270 L604 282 A 20 20 0 0 1 590 316 L180 305 A 80 80 0 1 0 180 146 Z"
           fill="none" stroke="#0c1117" stroke-width="10" stroke-linejoin="round"/>
-    <path d="M230 163 L600 168 A 52 52 0 1 1 561 252 L 588 270 A 22 22 0 0 1 588 314 L 556 338 A 22 22 0 0 1 540 374 L 230 347 A 92 92 0 0 0 230 163 Z"
+    <path d="M180 146 L640 151 A 44 44 0 1 1 606 223 L630 230 A 20 20 0 0 1 630 270 L604 282 A 20 20 0 0 1 590 316 L180 305 A 80 80 0 1 0 180 146 Z"
           fill="none" stroke="#d7e1ea" stroke-width="4.6" stroke-linejoin="round" stroke-linecap="round"/>
-    <!-- chain link ticks -->
-    <path d="M330 164.5v9M372 165v9M456 166v9M498 167v9M626 198l-8 4M646 232l-9 0M628 262l-8-4M602 284l-1-9M538 346l8 4M518 362l2 9M390 353l0-9M340 349l0-9"
+    <!-- link ticks on the straight runs -->
+    <path d="M290 147v8M340 147.5v8M460 149v8M510 149.5v8M560 150v8M250 306v8M320 308v8M400 310v8M470 311v8M540 313v8"
           stroke="#8fa0b1" stroke-width="2" opacity=".8"/>
     <!-- direction arrows -->
-    <path d="m430 155 14 9-14 9z" fill="#c8f24b"/>
-    <path d="m372 343-14 9 14 9z" fill="#c8f24b"/>
-    <!-- top/bottom labels -->
-    <text x="404" y="144" text-anchor="middle" class="label-lime">TOP RUN → CASSETTE</text>
-    <text x="372" y="380" text-anchor="middle" class="label-lime">← BOTTOM RUN TO CHAINRINGS</text>
-    <!-- chainring wrap label -->
-    <text x="112" y="342" class="label-muted">WRAPS AROUND</text>
-    <text x="112" y="354" class="label-muted">CHAINRING FRONT</text>
+    <path d="m408 139 15 9-15 9z" fill="#c8f24b"/>
+    <path d="m374 300-15 9 15 9z" fill="#c8f24b"/>
+    <text x="516" y="134" text-anchor="middle" class="label-lime">TOP RUN → CASSETTE</text>
+    <text x="370" y="292" text-anchor="middle" class="label-lime">← BOTTOM RUN TO CHAINRINGS</text>
   </g>
 
-  <!-- right callout card -->
+  <!-- routing check strip -->
   <g>
-    <rect x="660" y="104" width="112" height="268" rx="12" fill="#111922" stroke="#2a3744"/>
-    <text x="674" y="128" class="label-lime">ROUTING CHECK</text>
-    <line x1="674" y1="138" x2="758" y2="138" stroke="#2a3744"/>
+    <rect x="38" y="350" width="724" height="44" rx="11" fill="#101720" stroke="#283542"/>
+    <g transform="translate(58 372)">
+      <circle r="8" fill="#c8f24b"/><path d="m-3.5 0 2.5 2.5 4.5-5" stroke="#0c1117" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <text x="74" y="367" class="small-strong">Quick link</text>
+    <text x="74" y="381" class="small">arrow follows chain travel</text>
 
-    <circle cx="680" cy="160" r="8" fill="#c8f24b"/><path d="m676 160 3 3 5-6" stroke="#0c1117" stroke-width="2" fill="none" stroke-linecap="round"/>
-    <text x="694" y="157" class="small-strong">Cold link</text>
-    <text x="694" y="169" class="small">arrow with</text>
-    <text x="674" y="184" class="small">chain travel</text>
+    <g transform="translate(240 372)">
+      <circle r="8" fill="#c8f24b"/><path d="m-3.5 0 2.5 2.5 4.5-5" stroke="#0c1117" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <text x="256" y="367" class="small-strong">Both jockeys</text>
+    <text x="256" y="381" class="small">inside the chain loop</text>
 
-    <circle cx="680" cy="208" r="8" fill="#c8f24b"/><path d="m676 208 3 3 5-6" stroke="#0c1117" stroke-width="2" fill="none" stroke-linecap="round"/>
-    <text x="694" y="205" class="small-strong">Both jockeys</text>
-    <text x="674" y="222" class="small">inside the loop</text>
+    <g transform="translate(422 372)">
+      <circle r="8" fill="#c8f24b"/><path d="m-3.5 0 2.5 2.5 4.5-5" stroke="#0c1117" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <text x="438" y="367" class="small-strong">Anti-drop plate</text>
+    <text x="438" y="381" class="small">chain on correct side</text>
 
-    <circle cx="680" cy="246" r="8" fill="#c8f24b"/><path d="m676 246 3 3 5-6" stroke="#0c1117" stroke-width="2" fill="none" stroke-linecap="round"/>
-    <text x="694" y="243" class="small-strong">Correct side</text>
-    <text x="674" y="260" class="small">of any anti-drop</text>
-    <text x="674" y="272" class="small">plate</text>
-
-    <circle cx="680" cy="294" r="8" fill="#c8f24b"/><path d="m676 294 3 3 5-6" stroke="#0c1117" stroke-width="2" fill="none" stroke-linecap="round"/>
-    <text x="694" y="291" class="small-strong">Front cage</text>
-    <text x="674" y="306" class="small">chain on correct</text>
-    <text x="674" y="318" class="small">side, no rub</text>
-
-    <rect x="674" y="334" width="84" height="26" rx="6" fill="#171510" stroke="#5a4b33"/>
-    <text x="716" y="350" text-anchor="middle" font-family="system-ui,'Segoe UI',sans-serif" font-size="8.5" font-weight="700" fill="#ffc57f">NOT SURE? STOP</text>
+    <g transform="translate(604 372)">
+      <circle r="8" fill="#c8f24b"/><path d="m-3.5 0 2.5 2.5 4.5-5" stroke="#0c1117" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <text x="620" y="367" class="small-strong">Front cage</text>
+    <text x="620" y="381" class="small">chain seated, no rub</text>
   </g>
 
-  <!-- bottom note -->
-  <g>
-    <rect x="38" y="398" width="734" height="36" rx="10" fill="#101720" stroke="#283542"/>
-    <text x="404" y="414" text-anchor="middle" class="small-strong">Follow the routing image for your exact rear derailleur in the Shimano dealer manual (DM-RARD010 for Di2).</text>
-    <text x="404" y="426" text-anchor="middle" class="small">Wrong routing can damage the chain or derailleur. Quick link arrow faces the direction of chain travel.</text>
-  </g>
+  <!-- source note -->
+  <rect x="38" y="402" width="724" height="40" rx="10" fill="#101720" stroke="#283542"/>
+  <text x="400" y="418" text-anchor="middle" class="small-strong">Follow the exact routing image in the Shimano dealer manual (DM-RARD010 for Di2).</text>
+  <text x="400" y="431" text-anchor="middle" class="small">Wrong routing can damage the chain or derailleur. The quick-link arrow faces the direction of chain travel.</text>
 </svg>

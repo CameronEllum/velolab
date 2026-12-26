@@ -75,10 +75,9 @@
     <!-- equal gap arrows -->
     <path d="M374 236h20m-6-5 6 5-6 5" class="accent"/>
     <path d="M426 236h-20m6-5-6 5 6 5" class="accent"/>
-    <!-- gap labels -->
+    <!-- gap markers -->
     <path d="M384 168v16M384 328v-16" class="muted"/>
-    <text x="384" y="162" text-anchor="middle" class="label-lime">EQUAL</text>
-    <text x="384" y="344" text-anchor="middle" class="label-lime">GAP</text>
+    <text x="326" y="181" class="label-lime">EQUAL GAP</text>
     <!-- rotor label -->
     <path d="M400 160v-14" class="muted"/>
     <text x="409" y="151" class="label">ROTOR</text>
@@ -103,8 +102,8 @@
     <rect x="666" y="192" width="10" height="80" rx="3" fill="#ffb86b"/>
     <!-- spacer -->
     <path d="M642 204h26l10 28-10 28h-26l10-28z" fill="url(#spacer)" stroke="#f0ffb0" stroke-width="1.3"/>
-    <text x="655" y="236" text-anchor="middle" font-family="system-ui,'Segoe UI',sans-serif" font-size="9" font-weight="800" fill="#1a2500">PAD</text>
-    <text x="655" y="247" text-anchor="middle" font-family="system-ui,'Segoe UI',sans-serif" font-size="9" font-weight="800" fill="#1a2500">SPACER</text>
+    <path d="M655 158v42" class="muted"/>
+    <text x="655" y="152" text-anchor="middle" class="label-lime">PAD SPACER</text>
     <!-- no-lever badge -->
     <circle cx="714" cy="170" r="15" fill="#2a1512" stroke="#ff8f6b" stroke-width="1.6"/>
     <path d="M710 164v9a4 4 0 0 0 8 0v-9" stroke="#ff8f6b" stroke-width="2" fill="none" stroke-linecap="round"/>

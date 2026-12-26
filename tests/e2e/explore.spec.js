@@ -101,7 +101,11 @@ test('exploded view moves parts and assembles back without drift; labels and iso
     element.dispatchEvent(new Event('input', { bubbles: true }));
   });
   await expect(page.locator('#explodeValue')).toHaveText('50%');
-  expect(await rearLabel.evaluate((element) => element.style.transform)).not.toBe(rearBefore);
+  await page.waitForFunction(
+    (before) =>
+      document.querySelector('.part-label[data-part-id="rear-wheel"]').style.transform !== before,
+    rearBefore
+  );
   await page.locator('#assembleBtn').click();
   await expect(page.locator('#explodeValue')).toHaveText('0%', { timeout: 4000 });
 

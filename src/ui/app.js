@@ -1378,7 +1378,7 @@ export class App {
         <section class="about-card">
           <span class="about-icon">${icon('warning')}</span>
           <h3>Safety &amp; privacy</h3>
-          <p>Brakes, steering, wheels and carbon structures are safety-critical. If you are unsure, hear creaking, find damage or cannot achieve the specified torque, stop riding and consult a qualified mechanic. No accounts, analytics, cookies or API keys are used; the site makes no network requests until you choose to open a source link.</p>
+          <p>Brakes, steering, wheels and carbon structures are safety-critical. If you are unsure, hear creaking, find damage or cannot achieve the specified torque, stop riding and consult a qualified mechanic. No accounts, analytics, cookies or API keys are used; no third-party network requests are made until you choose to open a source link.</p>
         </section>
       </div>
 

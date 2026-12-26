@@ -48,11 +48,11 @@
     <rect x="134" y="198" width="16" height="72" rx="4" fill="#ffb86b"/>
     <rect x="188" y="192" width="14" height="84" rx="4" fill="#768696" stroke="#aab7c4"/>
     <rect x="174" y="198" width="16" height="72" rx="4" fill="#ffb86b"/>
-    <!-- retaining pin with head left, pulling out to right? pin shown withdrawn -->
-    <rect x="60" y="160" width="226" height="7" rx="3.5" fill="#b8c4d0" stroke="#eef4f9"/>
-    <path d="M76 153v22" stroke="#eef4f9" stroke-width="10" stroke-linecap="round"/>
-    <path d="M244 163h40m-7-6 7 6-7 6" class="accent"/>
-    <text x="262" y="151" class="label-lime">PULL PIN</text>
+    <!-- retaining pin with head left, sliding out to the right -->
+    <rect x="68" y="160" width="136" height="7" rx="3.5" fill="#b8c4d0" stroke="#eef4f9"/>
+    <path d="M82 153v22" stroke="#eef4f9" stroke-width="10" stroke-linecap="round"/>
+    <path d="M206 163h38m-7-6 7 6-7 6" class="accent"/>
+    <text x="226" y="148" text-anchor="middle" class="label-lime">PULL PIN</text>
 
     <!-- pads leaving -->
     <path d="M152 270v30m-6-6 6 6 6-6" class="accent"/>
@@ -84,8 +84,8 @@
     <!-- out-of-square piston warning -->
     <path d="M338 205l10 4M450 286l-10-4" class="warn"/>
     <text x="300" y="314" class="label-muted">PUSH EVENLY, STRAIGHT INTO THE BORE</text>
-    <text x="300" y="340" class="small-strong">Use a clean plastic pad spreader or tyre lever.</text>
-    <text x="300" y="354" class="small">Never use a metal screwdriver on the piston face.</text>
+    <text x="300" y="340" class="small-strong">Use a clean plastic spreader.</text>
+    <text x="300" y="354" class="small">A tyre lever works — never use metal.</text>
   </g>
 
   <!-- PANEL 3: new pads + spring -->
@@ -103,15 +103,16 @@
     <rect x="680" y="184" width="16" height="90" rx="4" fill="#8ea0b1" stroke="#dbe6f0"/>
     <path d="M680 184v-8M687 184v-8M694 184v-8" stroke="#c8f24b" stroke-width="2"/>
     <rect x="662" y="192" width="18" height="74" rx="4" fill="#ffb86b"/>
-    <!-- spring zigzag between pads -->
-    <path d="M636 178l8 10 8-10 8 10 8-10 8 10 8-10 8 10 8-10 8 10 8-10 8 10 8-10 8 10" class="accent" stroke-width="2"/>
+    <!-- spring zigzag in the gap between the two pads -->
+    <path d="M632 190l3 8 3-8 3 8 3-8 3 8 3-8 3 8 3-8 3 8 3-8" class="accent" stroke-width="2"/>
     <!-- pad pin across -->
     <rect x="556" y="158" width="180" height="7" rx="3.5" fill="#b8c4d0" stroke="#eef4f9"/>
     <text x="652" y="148" text-anchor="middle" class="label-lime">REFIT RETAINING PIN</text>
     <!-- insert arrows -->
     <path d="M645 302v18m-5-5 5 5 5-5" class="accent"/>
-    <text x="610" y="334" class="label-muted">SPRING BETWEEN PADS</text>
-    <text x="546" y="352" class="small-strong">Fins oriented as the manual shows. Pads fully seated.</text>
+    <text x="610" y="330" class="label-muted">SPRING BETWEEN PADS</text>
+    <text x="546" y="345" class="small-strong">Fins oriented as the manual shows.</text>
+    <text x="546" y="359" class="small">Both pads fully seated.</text>
   </g>
 
   <!-- bottom warning bar -->

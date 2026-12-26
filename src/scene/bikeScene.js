@@ -331,10 +331,10 @@ export class BikeScene {
           }
           if (nextState === 'selected') {
             material.emissive.setHex(SELECT_EMISSIVE);
-            material.emissiveIntensity = 0.085;
+            material.emissiveIntensity = 0.055;
           } else if (nextState === 'hovered') {
             material.emissive.setHex(HOVER_EMISSIVE);
-            material.emissiveIntensity = 0.04;
+            material.emissiveIntensity = 0.028;
           } else {
             material.emissive.setHex(material.userData.baseEmissive);
             material.emissiveIntensity = material.userData.baseEmissiveIntensity;
