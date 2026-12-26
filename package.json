@@ -4,10 +4,14 @@
   "version": "1.0.0",
   "type": "module",
   "description": "Interactive 3D modern road bike explorer with symptom search and illustrated repair guides.",
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "dev": "vite",
     "build": "npm run validate:content && vite build",
     "preview": "vite preview",
+    "preview:subpath": "node scripts/serve-dist.mjs --port 4174 --base /bike-repair-app/",
     "validate:content": "node scripts/validate-content.mjs",
     "test:unit": "vitest run",
     "test:e2e": "playwright test",
