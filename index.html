@@ -104,7 +104,7 @@
           <section class="stage" id="stage" aria-label="Interactive 3D road bike">
             <canvas id="bikeCanvas" tabindex="-1" aria-label="3D model of a modern road bike. Use the component list for keyboard navigation."></canvas>
             <div class="stage-glow" aria-hidden="true"></div>
-            <div class="label-layer" id="labelLayer" aria-hidden="true"></div>
+            <div class="label-layer" id="labelLayer" role="group" aria-label="3D part and anatomy callouts"></div>
 
             <div class="stage-head">
               <div class="stage-title">
@@ -161,6 +161,10 @@
                 <button class="tool-btn" id="labelsBtn" type="button" aria-pressed="false">
                   <svg class="icon" aria-hidden="true"><use href="#i-tag" /></svg>
                   <span>Labels</span>
+                </button>
+                <button class="tool-btn" id="detailsBtn" type="button" aria-pressed="false" title="Show tube & sub-part anatomy labels">
+                  <svg class="icon" aria-hidden="true"><use href="#i-target" /></svg>
+                  <span>Tubes</span>
                 </button>
                 <button class="tool-btn" id="resetBtn" type="button">
                   <svg class="icon" aria-hidden="true"><use href="#i-reset" /></svg>

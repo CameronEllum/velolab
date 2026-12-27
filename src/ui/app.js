@@ -94,6 +94,7 @@ export class App {
       assembleBtn: byId('assembleBtn'),
       isolateBtn: byId('isolateBtn'),
       labelsBtn: byId('labelsBtn'),
+      detailsBtn: byId('detailsBtn'),
       resetBtn: byId('resetBtn'),
       inspector: byId('inspector'),
       inspectorBody: byId('inspectorBody'),
@@ -182,7 +183,29 @@ export class App {
     d.assembleBtn.addEventListener('click', () => this.animateExplosionTo(0));
     d.isolateBtn.addEventListener('click', () => this.toggleIsolate());
     d.labelsBtn.addEventListener('click', () => {
-      this.store.set({ labelsEnabled: !this.store.get().labelsEnabled });
+      const next = !this.store.get().labelsEnabled;
+      this.store.set({
+        labelsEnabled: next,
+        detailsEnabled: next ? false : this.store.get().detailsEnabled,
+      });
+    });
+    d.detailsBtn.addEventListener('click', () => {
+      const current = this.store.get();
+      const next = !current.detailsEnabled;
+      this.store.set({
+        detailsEnabled: next,
+        labelsEnabled: next ? false : current.labelsEnabled,
+      });
+      // Turning on Tubes with a detailed part selected: frame it so its
+      // callouts have room instead of stacking on the whole-bike view.
+      if (
+        next &&
+        current.selectedPartId &&
+        !current.isolatedPartId &&
+        this.scene?.hasSubLabels?.(current.selectedPartId)
+      ) {
+        this.scene.focusPart(current.selectedPartId);
+      }
     });
     d.resetBtn.addEventListener('click', () => {
       if (this.scene) {
@@ -263,6 +286,7 @@ export class App {
     if (
       changed('isolatedPartId') ||
       changed('labelsEnabled') ||
+      changed('detailsEnabled') ||
       changed('selectedPartId') ||
       changed('modelStatus')
     ) {
@@ -395,7 +419,9 @@ export class App {
       mobileSheetOpen: shouldOpenSheet,
     });
     this.scrollInspectorTop();
-    if (options.focus && this.scene) this.scene.focusPart(id);
+    const detailsAutoFocus =
+      this.store.get().detailsEnabled && this.scene?.hasSubLabels?.(id);
+    if ((options.focus || detailsAutoFocus) && this.scene) this.scene.focusPart(id);
   }
 
   handleCanvasEmptyClick() {
@@ -411,6 +437,9 @@ export class App {
       isolatedPartId: null,
       mobileSheetOpen: false,
     });
+    // Clicking empty space in Tubes mode returns to the whole-bike overview,
+    // where the frame anatomy callouts make sense again.
+    if (state.detailsEnabled && this.scene) this.scene.resetView();
   }
 
   openIssue(id) {
@@ -999,10 +1028,14 @@ export class App {
     this.dom.assembleBtn.disabled = disabled;
     this.dom.resetBtn.disabled = disabled;
     this.dom.labelsBtn.disabled = disabled;
+    this.dom.detailsBtn.disabled = disabled;
     this.dom.isolateBtn.disabled = disabled || !selectedId;
 
     this.dom.labelsBtn.classList.toggle('is-active', Boolean(state.labelsEnabled));
     this.dom.labelsBtn.setAttribute('aria-pressed', state.labelsEnabled ? 'true' : 'false');
+
+    this.dom.detailsBtn.classList.toggle('is-active', Boolean(state.detailsEnabled));
+    this.dom.detailsBtn.setAttribute('aria-pressed', state.detailsEnabled ? 'true' : 'false');
 
     this.dom.isolateBtn.classList.toggle('is-active', isolated);
     this.dom.isolateBtn.setAttribute('aria-pressed', isolated ? 'true' : 'false');

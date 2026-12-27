@@ -129,6 +129,70 @@ test('exploded view moves parts and assembles back without drift; labels and iso
   await expect(page.locator('.part-label:not([hidden])')).toHaveCount(1); // selected part label remains
 });
 
+test('Tubes mode shows readable anatomy callouts, frames the selected part, and is exclusive with Labels', async ({
+  page,
+}) => {
+  await openApp(page);
+  const detailsBtn = page.locator('#detailsBtn');
+  await expect(detailsBtn).toHaveAttribute('aria-pressed', 'false');
+
+  const visibleSubLabels = page.locator('.sub-label:not([hidden])');
+  const assertNoOverlap = async () => {
+    const rects = await page.locator('.sub-label:not([hidden])').evaluateAll((elements) =>
+      elements.map((element) => {
+        const rect = element.getBoundingClientRect();
+        return { left: rect.left, top: rect.top, right: rect.right, bottom: rect.bottom };
+      })
+    );
+    for (let i = 0; i < rects.length; i += 1) {
+      for (let j = i + 1; j < rects.length; j += 1) {
+        const a = rects[i];
+        const b = rects[j];
+        const overlaps = a.left < b.right - 0.5 && b.left < a.right - 0.5 && a.top < b.bottom - 0.5 && b.top < a.bottom - 0.5;
+        expect(overlaps, `callout ${i} overlaps callout ${j}`).toBe(false);
+      }
+    }
+    return rects.length;
+  };
+
+  await detailsBtn.click();
+  await expect(detailsBtn).toHaveAttribute('aria-pressed', 'true');
+  await expect(visibleSubLabels.first()).toBeVisible();
+  const overviewLabels = await visibleSubLabels.allInnerTexts();
+  expect(overviewLabels).toContain('Top tube');
+  expect(overviewLabels).toContain('Down tube');
+  expect(await assertNoOverlap()).toBeGreaterThanOrEqual(3);
+
+  // Labels and Tubes are mutually exclusive modes.
+  await page.locator('#labelsBtn').click();
+  await expect(detailsBtn).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.locator('#labelsBtn')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('.sub-label:not([hidden])')).toHaveCount(0);
+  await expect(page.locator('.part-label:not([hidden])')).toHaveCount(16);
+
+  await detailsBtn.click();
+  await expect(detailsBtn).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#labelsBtn')).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.locator('.part-label:not([hidden])')).toHaveCount(0);
+
+  // Selecting a part with anatomy callouts frames it and swaps the generic pill
+  // for non-overlapping sub-part callouts belonging to that part.
+  await page.locator('[data-select-tree="rear-derailleur"]').click();
+  await expect(page.locator('#inspectorBody .part-title')).toHaveText('Rear derailleur');
+  await page.waitForTimeout(900);
+  const calloutPartIds = await page
+    .locator('.sub-label:not([hidden])')
+    .evaluateAll((elements) => elements.map((element) => element.dataset.partId));
+  expect(calloutPartIds.length).toBeGreaterThanOrEqual(3);
+  expect(calloutPartIds.every((id) => id === 'rear-derailleur')).toBe(true);
+  expect(await assertNoOverlap()).toBeGreaterThanOrEqual(3);
+  await expect(page.locator('.part-label[data-part-id="rear-derailleur"]')).toBeHidden();
+
+  await detailsBtn.click();
+  await expect(page.locator('.sub-label:not([hidden])')).toHaveCount(0);
+  await expect(page.locator('.part-label[data-part-id="rear-derailleur"]')).toBeVisible();
+});
+
 test('fuzzy search opens a guided check; answers narrow causes; guide returns to the check', async ({
   page,
 }) => {

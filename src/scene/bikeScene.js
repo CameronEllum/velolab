@@ -32,6 +32,7 @@ export class BikeScene {
 
     this.parts = new Map();
     this.labelEls = new Map();
+    this.subLabels = [];
     this.raycaster = new THREE.Raycaster();
     this.pointerDown = null;
     this.hoverFrame = null;
@@ -266,6 +267,34 @@ export class BikeScene {
     el.append(dot, text);
     this.labelLayer.appendChild(el);
     this.labelEls.set(part.id, el);
+
+    const subDefs = part.group.userData.subLabels || [];
+    for (const def of subDefs) {
+      const subEl = document.createElement('button');
+      subEl.type = 'button';
+      subEl.className = 'sub-label';
+      subEl.dataset.subLabelId = def.id;
+      subEl.dataset.partId = part.id;
+      subEl.hidden = true;
+      const subDot = document.createElement('span');
+      subDot.className = 'sub-label-dot';
+      const subText = document.createElement('span');
+      subText.className = 'sub-label-text';
+      subText.textContent = def.text;
+      subEl.append(subDot, subText);
+      subEl.addEventListener('click', (event) => {
+        event.stopPropagation();
+        this.onPartClick?.(part.id);
+      });
+      this.labelLayer.appendChild(subEl);
+      this.subLabels.push({
+        id: def.id,
+        part,
+        anchor: def.anchor,
+        defaultOverview: Boolean(def.defaultOverview),
+        el: subEl,
+      });
+    }
   }
 
   _syncWithState(state) {
@@ -442,6 +471,10 @@ export class BikeScene {
     this._flyTo(home.position, home.target, immediate || this.reducedMotion ? 0 : 520);
   }
 
+  hasSubLabels(partId) {
+    return (this.parts.get(partId)?.group.userData.subLabels?.length ?? 0) > 0;
+  }
+
   focusPart(partId) {
     const part = this.parts.get(partId);
     if (!part) return;
@@ -507,6 +540,9 @@ export class BikeScene {
     const selected = state.selectedPartId;
     const hovered = state.hoveredPartId;
     const showAll = state.labelsEnabled;
+    const showDetails = Boolean(state.detailsEnabled);
+    const isolated = state.isolatedPartId;
+    const selectedHasSubLabels = Boolean(selected && this.hasSubLabels(selected));
     const box = new THREE.Box3();
     const center = new THREE.Vector3();
     const projected = new THREE.Vector3();
@@ -514,7 +550,10 @@ export class BikeScene {
     for (const part of this.parts.values()) {
       const el = this.labelEls.get(part.id);
       if (!el) continue;
-      const show = part.group.visible && (showAll || part.id === selected || part.id === hovered);
+      // In Tubes mode the anatomy callouts replace the single selected-part pill.
+      const replacedBySubLabels = showDetails && selectedHasSubLabels && part.id === selected;
+      const show =
+        part.group.visible && !replacedBySubLabels && (showAll || part.id === selected || part.id === hovered);
       if (!show) {
         if (!el.hidden) el.hidden = true;
         continue;
@@ -545,6 +584,73 @@ export class BikeScene {
       el.style.transform = `translate3d(${x.toFixed(1)}px, ${(y - 8).toFixed(1)}px, 0) translate(-50%, -100%)`;
       el.classList.toggle('is-selected', part.id === selected);
       el.classList.toggle('is-hovered', part.id === hovered && part.id !== selected);
+    }
+
+    // Sub-part / tube anatomy labels. Place callouts in definition order and
+    // skip any that would overlap an earlier callout or leave the viewport, so
+    // the stage stays readable on phones and on dense assemblies like the
+    // rear derailleur. Focusing the part opens up room for the hidden ones.
+    if (!showDetails) {
+      for (const sub of this.subLabels) {
+        if (!sub.el.hidden) sub.el.hidden = true;
+      }
+      return;
+    }
+
+    const placed = [];
+    const pad = 4;
+
+    for (const sub of this.subLabels) {
+      let show = false;
+      if (sub.part.group.visible) {
+        if (isolated) {
+          show = sub.part.id === isolated;
+        } else if (selectedHasSubLabels) {
+          show = sub.part.id === selected;
+        } else {
+          show = sub.defaultOverview;
+        }
+      }
+      if (!show) {
+        if (!sub.el.hidden) sub.el.hidden = true;
+        continue;
+      }
+
+      center
+        .set(sub.anchor[0], sub.anchor[1], sub.anchor[2])
+        .applyMatrix4(sub.part.group.matrixWorld);
+      projected.copy(center).project(this.camera);
+      const inFront = projected.z > -1 && projected.z < 1;
+      const x = (projected.x * 0.5 + 0.5) * width;
+      const y = (-projected.y * 0.5 + 0.5) * height;
+
+      if (!inFront || x < -40 || x > width + 40 || y < -20 || y > height + 30) {
+        if (!sub.el.hidden) sub.el.hidden = true;
+        continue;
+      }
+
+      // Measure the callout at its real size before deciding whether it fits.
+      sub.el.hidden = false;
+      sub.el.style.visibility = 'hidden';
+      const w = sub.el.offsetWidth || 90;
+      const h = sub.el.offsetHeight || 22;
+      const left = x - w / 2;
+      const top = y - 6 - h;
+      const rect = { left: left - pad, top: top - pad, right: left + w + pad, bottom: top + h + pad };
+      const inBounds = left >= 4 && top >= 4 && left + w <= width - 4 && top + h <= height - 6;
+      const collides = placed.some(
+        (other) =>
+          !(rect.right <= other.left || rect.left >= other.right || rect.bottom <= other.top || rect.top >= other.bottom)
+      );
+
+      if (!inBounds || collides) {
+        sub.el.hidden = true;
+        continue;
+      }
+
+      placed.push(rect);
+      sub.el.style.transform = `translate3d(${x.toFixed(1)}px, ${(y - 6).toFixed(1)}px, 0) translate(-50%, -100%)`;
+      sub.el.style.visibility = '';
     }
   }
 

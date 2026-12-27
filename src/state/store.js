@@ -40,6 +40,7 @@ export const initialState = {
   diagnosisAnswers: {},
   searchQuery: '',
   labelsEnabled: false,
+  detailsEnabled: false,
   mobileSheetOpen: false,
   railOpen: false,
   modelStatus: 'loading',
