@@ -24,7 +24,7 @@ Do not open `index.html` directly from the filesystem: ES modules and the lazy-l
 ```bash
 npm run validate:content   # JSON/reference/diagram/model-map validation gate
 npm run test:unit          # Vitest: search, diagnosis, explode math, repository
-npm run test:e2e           # Playwright browser tests (7 tests)
+npm run test:e2e           # Playwright browser tests (8 tests)
 npm run check              # validate + unit tests + production build
 ```
 
@@ -43,13 +43,14 @@ npm run preview:subpath     # http://127.0.0.1:4174/bike-repair-app/
 
 ### Explore the 3D bike
 
-- Original procedural modern carbon aero road bike: sculpted frame, dropped seatstays, full-carbon fork, aero cockpit, hydraulic flat-mount disc brakes, 700C deep-section wheels with spokes/tyres/rotors, 12-speed cassette, chainrings, chain and derailleurs.
+- Original procedural modern carbon aero road bike: sculpted frame, dropped seatstays, full-carbon fork, integrated aero cockpit with out-front computer mount, hydraulic flat-mount disc brakes, deep-section 700C wheels with spokes/tyres/rotors, 52/36 chainset, 12-speed cassette, chain and detailed derailleurs.
 - Studio-style dark viewport with PBR environment lighting, shadows, subtle turntable rings and HTML part labels.
 - Orbit, pan, zoom, reset view and focus on a part.
 - **16 selectable parts** grouped into six assemblies: Frameset, Cockpit, Contact points, Wheels, Brakes, Drivetrain.
 - Select by clicking the model, the assembly tree, search results, guide tags or diagnosis causes.
 - **Exploded view**: slider 0–100% plus animated Assemble / Explode buttons. Every part moves from its stored assembled position, so returning to 0% restores it exactly with no cumulative drift. At 100% all 16 parts are separated.
 - **Isolate** hides everything except the selected part; **Labels** shows all part labels; **Reset view** returns to the studio camera.
+- **Tubes** anatomy mode: a toggle (mutually exclusive with Labels) that shows sub-part callouts — frame tubes, fork crown/blades/dropouts, cockpit parts, chainrings, pulleys, hanger, rotor, caliper, tyres, rims and axles. With nothing selected it labels the frame tubes as an overview; selecting a detailed part frames it and reveals that part's callouts. Overlapping or off-screen callouts are automatically hidden so the stage stays readable, especially on phones; zoom or orbit to reveal more. Zooming/clicking empty space returns to the whole-bike view.
 - Keyboard-accessible equivalent for everything: the assembly tree and inspector work without touching the canvas.
 
 ### Search symptoms and diagnose
@@ -161,7 +162,7 @@ Diagrams are original SVGs drawn for this project; no manufacturer artwork is co
 │   └── serve-dist.mjs             Static server for project-subpath testing
 ├── tests/
 │   ├── unit/                      Vitest suites (30 tests)
-│   └── e2e/                       Playwright suites (7 browser tests incl. mobile + subpath)
+│   └── e2e/                       Playwright suites (8 browser tests incl. mobile + subpath)
 ├── .github/workflows/deploy.yml   GitHub Pages build/deploy workflow
 ├── vite.config.js
 ├── playwright.config.js
@@ -206,54 +207,49 @@ The validation script fails on duplicate IDs, unknown references, missing non-em
 
 ## GitHub Pages deployment
 
-A ready workflow lives at `.github/workflows/deploy.yml`. On every push to `main` (and by manual dispatch) it:
+The project is hosted from **https://github.com/CameronEllum/velolab** and published at:
 
-1. checks out the repo and sets up Node from `.nvmrc`;
+**https://cameronellum.github.io/velolab/**
+
+The workflow at `.github/workflows/deploy.yml` runs on every push to `main` (and by manual dispatch). It:
+
+1. checks out the repo with `actions/checkout@v7` and sets up Node from `.nvmrc` with `actions/setup-node@v7`;
 2. runs `npm ci`;
 3. runs `npm run validate:content` and `npm run test:unit`;
-4. builds the static site into `dist/` with Vite (`base: './'`, so the build works at a project URL such as `https://USERNAME.github.io/REPOSITORY/` as well as a user site);
-5. uploads `dist/` with `actions/upload-pages-artifact` and deploys with `actions/deploy-pages`.
+4. builds the static site into `dist/` with Vite (`base: './'`, so the build works at the project URL `https://cameronellum.github.io/velolab/` as well as any renamed fork or custom domain);
+5. uploads `dist/` with `actions/upload-pages-artifact@v5` and deploys with `actions/deploy-pages@v5`; Pages is set to **Source: GitHub Actions** (`build_type: workflow`).
 
-One-time repository setup on GitHub:
-
-1. Create an empty repository on GitHub and push this project’s `main` branch to it:
-   ```bash
-   git remote add github https://github.com/YOUR-USER/YOUR-REPO.git
-   git push -u github main
-   ```
-2. In the GitHub repository: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-3. Wait for the **Deploy to GitHub Pages** workflow to finish; the site URL is shown in the workflow’s deploy job and under Settings → Pages.
-4. Verify the live URL (not just localhost): the lazy Three.js chunk, all six SVG diagrams and the favicon should load from `/YOUR-REPO/assets/...` with no 404s or console errors. The Playwright `subpath.spec.js` test verifies exactly this relative-path behaviour locally against `npm run preview:subpath`.
+Verify a deployment against the live URL (not just localhost): the lazy Three.js chunk, all six SVG diagrams and the favicon should load from `/velolab/assets/...` with no 404s or console errors. The Playwright `subpath.spec.js` test verifies the same relative-path behaviour locally against `npm run preview:subpath` under `/bike-repair-app/`.
 
 The browser end-to-end suite is intentionally not part of the minimal deploy workflow (it needs Chromium); run it locally or add a separate CI job with `npx playwright install --with-deps chromium`. A custom domain can be added later under Settings → Pages without code changes.
 
-### Local bare-repository workflow
-
-This project is also backed up to a local bare repository at `D:\Cameron\Repos\velolab.git` using remote `origin`:
-
-```bash
-git push origin main
-```
+> **Git object format note:** the GitHub repository uses Git's **SHA-256** object format. The local working repository and the local bare mirror are therefore also SHA-256. Don't mix them with SHA-1 clones; if you need an older SHA-1 backup, convert it explicitly.
 
 ---
 
 ## Git workflow
 
-- Working branch: `main`.
-- Remote `origin`: `D:\Cameron\Repos\velolab.git` (local bare source of truth).
-- Add `github` as a second remote when you are ready to deploy to GitHub Pages.
+- Working branch: `main`, tracking `origin/main`.
+- Remote `origin`: `https://github.com/CameronEllum/velolab.git` (canonical; pushes trigger Pages deployment).
+- Remote `local`: `D:\Cameron\Repos\velolab.git` (local bare SHA-256 backup mirror, following the other repos in `D:\Cameron\Repos`).
+- Local history includes the GitHub `Initial commit` (MIT `LICENSE`) beneath the project commits.
 - `.gitignore` excludes `node_modules/`, `dist/`, Playwright reports/artifacts and local temp files.
-- Commit in small verified steps and push after each meaningful change.
+- Commit in small verified steps and push both remotes after each meaningful change:
+
+  ```bash
+  git push origin main
+  git push local main
+  ```
 
 ---
 
 ## Technical notes
 
 - **Stack:** Vanilla ES modules, CSS custom properties, Three.js (`WebGLRenderer`, `OrbitControls`, `RoomEnvironment`, `RoundedBoxGeometry`), MiniSearch, Vite, Vitest, Playwright.
-- **Bundle:** Three.js + the bike model are lazy-loaded in a separate chunk (`bikeScene-*.js`, ~572 kB raw / ~148 kB gzip) so the UI shell, library and search are interactive first (~146 kB raw JS / ~41 kB gzip initial plus CSS).
-- **Rendering:** capped pixel ratio (≤1.75), 2048 shadow map, procedural carbon weave bump texture generated locally, no external HDRs/textures/fonts. `prefers-reduced-motion` disables camera/explosion tweening and CSS transitions.
+- **Bundle:** Three.js + the bike model are lazy-loaded in a separate chunk (`bikeScene-*.js`, ~581 kB raw / ~151 kB gzip) so the UI shell, library and search are interactive first (~146 kB raw JS / ~41 kB gzip initial plus CSS).
+- **Rendering:** capped pixel ratio (≤1.75), 2048 shadow map, procedural carbon weave bump texture generated locally, no external HDRs/textures/fonts. `prefers-reduced-motion` disables camera/explosion tweening and CSS transitions. Callout chips are measured against each other every frame in Tubes mode, so only non-overlapping labels render.
 - **Persistence:** none required; all state is in memory and resets on reload.
-- **Licence:** no licence has been chosen for the application code yet. All 3D geometry and diagrams are original project work; source facts belong to their cited publishers. Before distributing broadly, add your preferred licence and review third-party attribution requirements.
+- **Licence:** MIT © 2026 Cameron Ellum (see `LICENSE`). All 3D geometry and diagrams are original project work; source facts belong to their cited publishers.
 
 ---
 
